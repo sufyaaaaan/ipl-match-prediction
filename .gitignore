@@ -1,0 +1,29 @@
+# Python and local environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.token
+secrets.json
+
+# Angular dependencies and build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Full dataset (104 MB, above GitHub's 100 MB limit). See README for the source.
+data/ipl_dynamic_match_prediction.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.ipynb_checkpoints/
+
+# Logs
+*.log
