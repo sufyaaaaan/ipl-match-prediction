@@ -8,6 +8,8 @@ workflow, CI, Angular + Flask, Docker and Docker Compose.
 Browser (Angular, :4200)  -->  /api/predict  -->  Flask API (:5000)  -->  Random Forest pipeline (.pkl)
 ```
 
+**Live static demo (form only, predictions disabled):** https://sufyaaaaan.github.io/ipl-match-prediction/
+
 ## Dataset
 `IPL_Dynamic_Match_Prediction_Final_Dataset.csv`: 290,752 rows x 40 columns, target `target_team_won`
 (1 = batting team wins). The file (104 MB) is **not committed** (GitHub's limit is 100 MB). Place it at

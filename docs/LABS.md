@@ -47,7 +47,7 @@ Still yours: the optional Docker Hub push (`docker login` needs your credentials
 | 8-10 Angular form, proxy, end-to-end | Done | `frontend/`; verified live in a browser |
 | 11-12 root repo, push | Done | |
 | 13 CI | Done | `ci.yml`: backend tests incl. model tests, Angular tests + build + artifact |
-| 14 GitHub Pages | Done | Repo made public; `pages.yml` deploys the static Angular build (see README for the URL) |
+| 14 GitHub Pages | Done | Repo made public; `pages.yml` deploys the static Angular build - live at https://sufyaaaaan.github.io/ipl-match-prediction/ (form renders, prediction button disabled with a notice, as the manual specifies) |
 | 15 README, report | Done | `README.md`, `docs/technical_report.md` |
 Differences: Python 3.12 / Node 24 / Angular 22.3 on macOS instead of Windows paths; the "Terminal 1/2/3" setup was run as background processes.
 
