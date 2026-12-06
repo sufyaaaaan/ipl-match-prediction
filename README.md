@@ -21,8 +21,12 @@ Two models were trained and compared (Random Forest, XGBoost) on 33 model featur
 |------------|-------|---------:|----------:|-------:|---:|--------:|
 | baseline | Random Forest | 0.6438 | 0.6347 | 0.6403 | 0.6375 | 0.7021 |
 | baseline | XGBoost | 0.5984 | 0.5900 | 0.5858 | 0.5879 | 0.6424 |
+| tuned-rf | **Random Forest** | 0.6426 | 0.6356 | 0.6310 | 0.6333 | **0.7037** |
+| tuned-rf | XGBoost | 0.5984 | 0.5900 | 0.5858 | 0.5879 | 0.6424 |
 
-**Selected model: Random Forest**, saved to `backend/models/ipl_best_model.pkl`.
+The tuned Random Forest changed results by under one percentage point ([comparison](docs/model_comparison.md)).
+
+**Selected model: Random Forest (tuned-rf)**, saved to `backend/models/ipl_best_model.pkl`.
 A plain random row split gives XGBoost 0.905 accuracy because rows from the same match leak between
 train and test; that number is *not* a fair estimate, which is why matches are grouped.
 Confusion matrices and ROC curves are in `docs/figures/`; raw numbers in `output/model_results.csv`.
