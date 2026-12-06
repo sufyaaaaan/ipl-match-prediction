@@ -7,8 +7,8 @@ Two 80/20 evaluations are reported for every model:
                much ball-by-ball rows from the same match inflate the score.
 
 Usage (repo root):
-    python ml/train.py                       # baseline run
-    python ml/train.py --experiment tuned-rf --rf-n-estimators 200 --rf-max-depth 16
+    python ml/train.py                       # tuned RF (current defaults)
+    python ml/train.py --experiment baseline --rf-n-estimators 100 --rf-max-depth 10 --rf-min-samples-leaf 20  # original baseline
 """
 from __future__ import annotations
 
@@ -129,10 +129,10 @@ def build_schema(df: pd.DataFrame) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--experiment", default="baseline")
-    ap.add_argument("--rf-n-estimators", type=int, default=100)
-    ap.add_argument("--rf-max-depth", type=int, default=10)
-    ap.add_argument("--rf-min-samples-leaf", type=int, default=20)
+    ap.add_argument("--experiment", default="tuned-rf")
+    ap.add_argument("--rf-n-estimators", type=int, default=300)
+    ap.add_argument("--rf-max-depth", type=int, default=8)
+    ap.add_argument("--rf-min-samples-leaf", type=int, default=50)
     ap.add_argument("--xgb-n-estimators", type=int, default=300)
     ap.add_argument("--xgb-max-depth", type=int, default=6)
     ap.add_argument("--no-save", action="store_true", help="skip writing the model files")
