@@ -1,0 +1,148 @@
+$ git --version
+git version 2.50.1 (Apple Git-155)
+
+$ git init
+Initialized empty Git repository
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	hello.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+$ git add hello.py
+
+$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   hello.py
+
+
+$ git commit -q -m Initial commit -m Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+$ git log --oneline
+956084f Initial commit
+
+$ git remote add origin https://github.com/sufyaaaaan/git-repo.git
+
+$ git remote -v
+origin	https://github.com/sufyaaaaan/git-repo.git (fetch)
+origin	https://github.com/sufyaaaaan/git-repo.git (push)
+
+$ git push -u origin main
+To https://github.com/sufyaaaaan/git-repo.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git status --short
+ M hello.py
+
+$ git add hello.py
+
+$ git commit -q -m Add user input to hello.py -m Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+$ git add hello.py .gitignore
+
+$ git commit -q -m Add third commit message and .gitignore -m Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+$ git push
+To https://github.com/sufyaaaaan/git-repo.git
+   956084f..436e3f6  main -> main
+
+$ (edit hello.py on github.com: add GitHub greeting)
+0be0a7a37e6bfadd87ee1f8b25787dda80f3187f
+$ git fetch
+From https://github.com/sufyaaaaan/git-repo
+   436e3f6..0be0a7a  main       -> origin/main
+
+$ git pull
+Updating 436e3f6..0be0a7a
+Fast-forward
+ hello.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline
+0be0a7a Add GitHub greeting
+436e3f6 Add third commit message and .gitignore
+c7da7b4 Add user input to hello.py
+956084f Initial commit
+
+$ git add hello.py
+
+$ git commit -q -m Add local greeting -m Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+$ (edit hello.py on github.com again: add GitHub greeting)
+3c4f313da826370da742c9b7f25e9b3fb4916d1f
+$ git pull
+From https://github.com/sufyaaaaan/git-repo
+   0be0a7a..3c4f313  main       -> origin/main
+Auto-merging hello.py
+CONFLICT (content): Merge conflict in hello.py
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status --short
+UU hello.py
+
+--- conflicted hello.py ---
+print("Hello GitHub!")
+
+name = input("What is your name? ")
+print("Hello", name)
+print("This is my third commit!")
+print("This line was added directly on GitHub.")
+<<<<<<< HEAD
+print("This line was added locally.")
+=======
+print("This line was also added on GitHub.")
+>>>>>>> 3c4f313da826370da742c9b7f25e9b3fb4916d1f
+# resolve: keep both lines, remove the conflict markers
+$ git add hello.py
+
+$ git status --short
+M  hello.py
+
+$ git commit -q -m Merge remote-tracking branch 'origin/main' -m Resolved hello.py conflict by keeping both lines. -m Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+$ git push
+To https://github.com/sufyaaaaan/git-repo.git
+   3c4f313..d6ce32b  main -> main
+
+# GitHub Desktop step performed with the CLI (GitHub Desktop is a GUI and is not installed here)
+$ git add hello.py
+
+$ git commit -q -m Add GitHub Desktop greeting -m Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+$ git push
+To https://github.com/sufyaaaaan/git-repo.git
+   d6ce32b..46470f4  main -> main
+
+$ git log --oneline --graph
+* 46470f4 Add GitHub Desktop greeting
+*   d6ce32b Merge remote-tracking branch 'origin/main'
+|\  
+| * 3c4f313 Add GitHub greeting
+* | ddfba2f Add local greeting
+|/  
+* 0be0a7a Add GitHub greeting
+* 436e3f6 Add third commit message and .gitignore
+* c7da7b4 Add user input to hello.py
+* 956084f Initial commit
+
+--- final hello.py ---
+print("Hello GitHub!")
+
+name = input("What is your name? ")
+print("Hello", name)
+print("This is my third commit!")
+print("This line was added directly on GitHub.")
+print("This line was added locally.")
+print("This line was also added on GitHub.")
+print("Hello from GitHub Desktop!")
