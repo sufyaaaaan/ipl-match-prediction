@@ -1,0 +1,60 @@
+name: Full Stack Docker Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  docker-build:
+    name: Build and smoke-test Angular + Flask
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker images
+        run: docker compose build
+
+      - name: Start the stack
+        run: docker compose up -d --wait
+
+      - name: Smoke test through the nginx proxy
+        run: |
+          curl -fsS http://localhost:5000/health
+          curl -fsS http://localhost:4200/api/health
+          curl -fsS -X POST http://localhost:4200/api/predict \
+            -H "Content-Type: application/json" \
+            --data-binary @backend/test_payload.json
+          curl -fsS http://localhost:4200/ | grep -qi "<app-root"
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down
+
+  lab11:
+    name: Lab 11 - v1 and v2 side by side
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both image versions
+        working-directory: labs/lab11-docker-flask
+        run: |
+          docker build --build-arg APP=app_v1.py -t flask-demo:v1 .
+          docker build -t flask-demo:v2 .
+          docker images flask-demo
+      - name: Run both containers concurrently
+        run: |
+          docker run -d -p 5000:5000 --name flask-container-v1 flask-demo:v1
+          docker run -d -p 5001:5000 --name flask-container-v2 flask-demo:v2
+          sleep 5
+          docker ps
+          curl -fsS http://localhost:5000
+          curl -fsS http://localhost:5001/info
