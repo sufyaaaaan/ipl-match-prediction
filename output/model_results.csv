@@ -1,5 +1,5 @@
 experiment,model,split,accuracy,precision,recall,f1_score,roc_auc,tn,fp,fn,tp
-baseline,Random Forest,grouped,0.6438,0.6347,0.6403,0.6375,0.7021,19409,10581,10325,18382
-baseline,Random Forest,random,0.6921,0.6782,0.7058,0.6917,0.7668,20161,9531,8374,20085
-baseline,XGBoost,grouped,0.5984,0.59,0.5858,0.5879,0.6424,18306,11684,11890,16817
-baseline,XGBoost,random,0.9054,0.9014,0.9057,0.9036,0.9706,26874,2818,2684,25775
+tuned-rf,Random Forest,grouped,0.6426,0.6356,0.631,0.6333,0.7037,19605,10385,10593,18114
+tuned-rf,Random Forest,random,0.6693,0.6584,0.6738,0.666,0.7368,19744,9948,9283,19176
+tuned-rf,XGBoost,grouped,0.5984,0.59,0.5858,0.5879,0.6424,18306,11684,11890,16817
+tuned-rf,XGBoost,random,0.9054,0.9014,0.9057,0.9036,0.9706,26874,2818,2684,25775
