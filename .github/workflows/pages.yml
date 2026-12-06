@@ -1,9 +1,8 @@
 name: Deploy Angular to GitHub Pages
 
-# Manual only: GitHub Pages is unavailable for private repositories on the free plan.
-# Make the repo public (or upgrade), set Settings > Pages > Source = GitHub Actions,
-# then run this workflow, or change `on:` to push on main.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

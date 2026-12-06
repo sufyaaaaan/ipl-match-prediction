@@ -45,7 +45,7 @@ Retrain: `python ml/train.py` (needs the dataset). API check:
 
 ## Run with Docker
 ```bash
-docker compose up --build      # UI http://localhost:4200, API http://localhost:5000/health
+docker compose up --build      # on macOS use BACKEND_PORT=5004 (AirPlay owns :5000). UI http://localhost:4200, API http://localhost:5000/health
 docker compose down
 ```
 

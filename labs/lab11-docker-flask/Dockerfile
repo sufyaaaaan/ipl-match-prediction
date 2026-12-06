@@ -11,5 +11,6 @@ COPY . .
 # Step 6: document the port
 EXPOSE 5000
 # Step 7: default command. APP selects v1 (app_v1.py) or v2 (app.py, default)
-ENV APP=app.py
+ARG APP=app.py
+ENV APP=$APP
 CMD ["sh", "-c", "python $APP"]

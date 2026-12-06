@@ -1,6 +1,6 @@
 # Lab-by-lab evidence
 
-Repository: https://github.com/sufyaaaaan/ipl-match-prediction (private) - Lab 3 practice repo: https://github.com/sufyaaaaan/git-repo (private)
+Repository: https://github.com/sufyaaaaan/ipl-match-prediction  - Lab 3 practice repo: https://github.com/sufyaaaaan/git-repo 
 
 Legend: **Done** = executed and verified here | **Partly** = done with a stated difference | **You** = needs something only you can supply.
 
@@ -33,8 +33,10 @@ Partly: Git was driven from the command line, not Git Bash/VS Code buttons; the 
 | M GitHub Actions CI incl. failing test then fix | Done | `.github/workflows/python-test.yml`; branch `practice/failing-ci-demo` has the failing run followed by the passing run |
 
 ## Lab 11 - Docker (separate: `labs/lab11-docker-flask/`)
-Done: Dockerfile with slim base, ordered COPY, EXPOSE, CMD; `/info` endpoint; v1 and v2 images; both containers side by side on ports 5000 and 5001. Verified on a GitHub-hosted runner by the `lab11` job in the *Full Stack Docker Build* workflow.
-**You:** Docker Desktop is not installed on this Mac, so I could not produce the local screenshots (`docker --version`, `docker ps`, `docker images`, browser at `localhost:5001/info`) that the lab asks for. `student_info.json` still has placeholders for your name, roll number and section. The optional Docker Hub push needs your Docker Hub login.
+Done and verified **locally with Docker Desktop 29.10.1** and again on a GitHub runner: Dockerfile (slim base, ordered COPY, EXPOSE, CMD); `/info` endpoint filled with Muhammad Sufyan Shafiq / 231982 / BSSE-VII-B; images `flask-demo:v1` (no `/info`, returns 404) and `flask-demo:v2`; both containers running at once.
+Difference: macOS AirPlay Receiver occupies host port 5000 (and 5001 was in use), so locally v1 ran on **5002** and v2 on **5003**; the CI job uses the lab's 5000/5001. Take your screenshots from `docker --version`, `docker ps`, `docker images` and http://localhost:5003/info.
+Bug found and fixed while verifying: the Dockerfile ignored `--build-arg APP`, so v1 was secretly running v2's code; CI now asserts v1 returns 404 on `/info`.
+Still yours: the optional Docker Hub push (`docker login` needs your credentials).
 
 ## Lab 12 manual (ML Full-Stack CI/CD: Flask + Angular + Actions + Pages)
 | Stage | Status | Evidence |
@@ -45,7 +47,7 @@ Done: Dockerfile with slim base, ordered COPY, EXPOSE, CMD; `/info` endpoint; v1
 | 8-10 Angular form, proxy, end-to-end | Done | `frontend/`; verified live in a browser |
 | 11-12 root repo, push | Done | |
 | 13 CI | Done | `ci.yml`: backend tests incl. model tests, Angular tests + build + artifact |
-| 14 GitHub Pages | **Blocked** | Pages is not available for private repos on your plan (API returned 422). `pages.yml` is ready (manual trigger). Make the repo public and run it. |
+| 14 GitHub Pages | Done | Repo made public; `pages.yml` deploys the static Angular build (see README for the URL) |
 | 15 README, report | Done | `README.md`, `docs/technical_report.md` |
 Differences: Python 3.12 / Node 24 / Angular 22.3 on macOS instead of Windows paths; the "Terminal 1/2/3" setup was run as background processes.
 
@@ -53,4 +55,4 @@ Differences: Python 3.12 / Node 24 / Angular 22.3 on macOS instead of Windows pa
 Done: Angular frontend, Flask backend with Flask-CORS, `/api` routes, Dockerfiles + `.dockerignore`, `compose.yaml`, one root repo, `docker-build.yml` (builds both images, starts the stack, smoke-tests the API through nginx).
 Evidence: green runs of *Full Stack Docker Build*: https://github.com/sufyaaaaan/ipl-match-prediction/actions/runs/47666404241 (after merge) and .../47665668197 (first push).
 Differences from the manual: the frontend image is a production nginx build (multi-stage) rather than `ng serve`; the browser calls `/api/...` and nginx forwards to Flask, so Flask-CORS is only needed for direct calls on port 4200->5000.
-**You:** local `docker compose up` screenshots need Docker Desktop on your machine (the installer is already in your Downloads).
+Also verified locally with `docker compose up --build --wait`: both containers healthy; `/api/health`, `/api/predict` and the page answered through nginx on :4200. Set `BACKEND_PORT=5004` locally because AirPlay uses 5000 (`BACKEND_PORT=5004 docker compose up --build`).
