@@ -1,0 +1,69 @@
+<main class="shell">
+  <header>
+    <h1>IPL Live Match Predictor</h1>
+    <p>Enter the current match state of the batting side and the model estimates its chance of winning.</p>
+    @if (health(); as h) {
+      <span class="badge ok">API online · {{ h.model }} v{{ h.version }}</span>
+    }
+    @if (backendDown()) {
+      <span class="badge bad">Flask API not reachable</span>
+    }
+  </header>
+
+  @if (deployedStatic) {
+    <aside class="notice">Static GitHub Pages demonstration only. Predictions need the Flask API running locally.</aside>
+  }
+
+  <form (ngSubmit)="submit()" #f="ngForm">
+    <h2>Match state ({{ fields.length }} inputs)</h2>
+    <div class="grid">
+      @for (field of fields; track field.name) {
+        <label>
+          {{ field.label }}
+          @if (field.kind === 'number') {
+            <input type="number" step="any" [name]="field.name"
+                   [min]="field.min ?? null" [max]="field.max ?? null"
+                   [(ngModel)]="values[field.name]"
+                   [required]="field.required !== false" />
+          } @else {
+            <select [name]="field.name" [(ngModel)]="values[field.name]"
+                    [required]="field.required !== false">
+              <option [ngValue]="null">Select…</option>
+              @for (option of field.options ?? []; track option) {
+                <option [ngValue]="option">{{ option }}</option>
+              }
+            </select>
+          }
+        </label>
+      }
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="loading() || deployedStatic">
+        {{ loading() ? 'Predicting…' : 'Predict win probability' }}
+      </button>
+      <button type="button" class="secondary" (click)="loadExample()">Load example</button>
+    </div>
+  </form>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (result(); as r) {
+    <section class="result" aria-live="polite">
+      <h2>{{ r.label }}</h2>
+      <div class="bar" role="img" [attr.aria-label]="'Win probability ' + pct(r.win_probability)">
+        <div class="fill" [style.width.%]="r.win_probability * 100"></div>
+      </div>
+      <p>
+        Batting team win probability: <strong>{{ pct(r.win_probability) }}</strong>
+        · loss: {{ pct(r.lose_probability) }}
+      </p>
+      @if (r.derived) {
+        <p class="muted">
+          Run rate {{ r.derived['current_run_rate'] }} · {{ r.derived['balls_remaining_in_innings'] }} balls left ·
+          {{ r.derived['match_phase'] }} phase · {{ r.derived['run_rate_category'] }} scoring rate
+        </p>
+      }
+      <p class="muted">Model: {{ r.model }}. {{ r.disclaimer }}</p>
+    </section>
+  }
+</main>
