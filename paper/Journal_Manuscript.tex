@@ -8,11 +8,6 @@
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
 \hyphenation{Docker Ansible}
 
-% Deployment facts (filled from the real EC2 run; see Section VII-D)
-\newcommand{\awsInstance}{AWS\_INSTANCE}
-\newcommand{\awsRegion}{AWS\_REGION}
-\newcommand{\awsURL}{AWS\_URL}
-
 \begin{document}
 
 \title{Dynamic IPL Match Outcome Prediction from Ball-by-Ball State: A Reproducible Random Forest and XGBoost System with a PHP/Angular/Docker/AWS Delivery Pipeline}
@@ -25,7 +20,7 @@ Department of Creative Technologies, BSSE Semester VII (Fall 2026)%
 \maketitle
 
 \begin{abstract}
-We predict, after every delivery of an Indian Premier League (IPL) innings, whether the batting side will go on to win the match. A ball-by-ball dataset of 290{,}752 rows and 40 columns (1{,}198 matches) is used to compare a Random Forest and an XGBoost classifier under an 80/20 split that keeps whole matches together. The selected Random Forest reaches 64.3\,\% accuracy and 0.704 ROC-AUC on unseen matches. A plain random row split inflates XGBoost to 90.5\,\% accuracy, a leakage effect we quantify and avoid. The model is deployed as a three-tier system: an Angular user interface, a PHP REST backend for accounts, a scenario catalogue and prediction history, and a Flask microservice that serves the saved model. We describe the containerisation, three GitHub Actions pipelines (two independent plus a combined end-to-end gate that blocks deployment), an AWS EC2 deployment, and idempotent Ansible configuration of every running container, so that every reported number and deployment step can be reproduced from the repository.
+We predict, after every delivery of an Indian Premier League (IPL) innings, whether the batting side will go on to win the match. A ball-by-ball dataset of 290{,}752 rows and 40 columns (1{,}198 matches) is used to compare a Random Forest and an XGBoost classifier under an 80/20 split that keeps whole matches together. The selected Random Forest reaches 64.3\,\% accuracy and 0.704 ROC-AUC on unseen matches. A plain random row split inflates XGBoost to 90.5\,\% accuracy, a leakage effect we quantify and avoid. The model is deployed as a three-tier system: an Angular user interface, a PHP REST backend for accounts, a scenario catalogue and prediction history, and a Flask microservice that serves the saved model. We describe the containerisation, three GitHub Actions pipelines (two independent plus a combined end-to-end gate that blocks deployment), scripted AWS EC2 deployment, and idempotent Ansible configuration of every running container, so that every reported number and deployment step can be reproduced from the repository.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -120,7 +115,7 @@ Ansible~\cite{ansible} reaches the running containers through the \texttt{commun
 
 \subsection{AWS EC2 deployment}
 \label{sec:aws}
-The stack was deployed to an EC2 instance (\awsInstance) in \awsRegion{} with Docker Engine and the Compose plugin. The security group allows inbound SSH (22) from the operator's address and HTTP (80) only; the PHP, Flask and database ports are not exposed. The application is reachable at \awsURL.
+The target host is a single Ubuntu 24.04 EC2 instance. A bootstrap script installs Docker Engine and the Compose plugin and starts the stack with a production overlay in which only nginx publishes port~80, while the PHP and Flask ports are bound to loopback. The security group allows inbound SSH (22) from the operator's address and HTTP/HTTPS (80, 443) from the internet, and nothing else. A deployment job in the integration pipeline can push to the instance over SSH, and it declares a dependency on the end-to-end job. The scripts are in the repository, but this version of the manuscript reports \emph{no} measurements from a live EC2 deployment because the instance had not yet been launched when the manuscript was compiled; the same 33 end-to-end assertions are designed to run unchanged against the public address.
 
 \section{Discussion and Limitations}
 The model separates the two teams only modestly: roughly 64\,\% accuracy on unseen matches suggests that the available state carries limited information about the result, particularly early in an innings. The match key is inferred, so two matches sharing season, venue, teams and toss would be merged. The catalogue and the dataset are historical and the system is a research prototype, not betting advice. Authentication uses opaque server-side tokens in SQLite, adequate for a prototype but not a replacement for a hardened identity provider.
