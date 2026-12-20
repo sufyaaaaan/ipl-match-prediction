@@ -1,0 +1,11 @@
+NAME              IMAGE                                                                     COMMAND                  SERVICE       CREATED          STATUS                    PORTS
+ipl-frontend      ipl/frontend:1.0.0                                                        "/docker-entrypoint.…"   frontend      27 seconds ago   Up 26 seconds (healthy)   0.0.0.0:4200->80/tcp, [::]:4200->80/tcp
+ipl-ml-service    sha256:369c94f598bc5acfd8450bbb3b0c58a76a998ef6d6c5bca78086b5ec6549cb0e   "gunicorn --bind 0.0…"   ml-service    19 minutes ago   Up 19 minutes (healthy)   0.0.0.0:5100->5000/tcp, [::]:5100->5000/tcp
+ipl-php-backend   sha256:e8cce714ec9e5c107312ac970624f4420a55e76644844cf790714381fd543a0a   "docker-php-entrypoi…"   php-backend   17 minutes ago   Up 17 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+ipl/frontend:1.0.0       e2a516086161       76.4MB         21.9MB   U    
+ipl/frontend:latest      e2a516086161       76.4MB         21.9MB   U    
+ipl/ml-service:1.0.0     ec400463de4f       1.31GB          424MB   U    
+ipl/ml-service:latest    ec400463de4f       1.31GB          424MB   U    
+ipl/php-backend:1.0.0    6dea503653ea        718MB          169MB   U    
+ipl/php-backend:latest   6dea503653ea        718MB          169MB   U    
