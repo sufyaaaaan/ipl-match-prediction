@@ -12,7 +12,6 @@ type Tab = 'predict' | 'catalog' | 'history';
   selector: 'app-root',
   imports: [AuthPanel, Catalog, History, Predictor],
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class App implements OnInit {
   /** GitHub Pages serves only static files, so the live API is unavailable there. */
