@@ -6,3 +6,6 @@ tests
 test_payload.json
 .pytest_cache
 .git
+.env
+.env.*
+*.log

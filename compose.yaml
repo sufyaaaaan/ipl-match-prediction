@@ -1,20 +1,64 @@
+# Whole platform, one command:  docker compose up -d --build
+# Tiers: Angular (nginx) -> PHP/Apache REST API -> Flask research model, on one bridge network.
+name: ipl-research
+
 services:
-  backend:
-    build: ./backend
-    container_name: ipl-backend
+  ml-service:
+    build:
+      context: ./backend
+      dockerfile: ../ml-service/Dockerfile
+      tags:
+        - ipl/ml-service:latest
+    image: ipl/ml-service:${IMAGE_TAG:-1.0.0}
+    container_name: ipl-ml-service
+    environment:
+      MODEL_PATH: ${MODEL_PATH:-/app/models/ipl_best_model.pkl}
     ports:
-      - "${BACKEND_PORT:-5000}:5000"
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - "${ML_PORT:-5100}:5000"
+    networks: [ipl-net]
+    restart: unless-stopped
+
+  php-backend:
+    build:
+      context: ./backend-php
+      tags:
+        - ipl/php-backend:latest
+    image: ipl/php-backend:${IMAGE_TAG:-1.0.0}
+    container_name: ipl-php-backend
+    environment:
+      ML_SERVICE_URL: ${ML_SERVICE_URL:-http://ml-service:5000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:4200,http://127.0.0.1:4200,http://localhost:8080}
+      DB_PATH: ${DB_PATH:-/var/www/html/storage/app.sqlite}
+    volumes:
+      - php-data:/var/www/html/storage
+    ports:
+      - "${PHP_PORT:-8080}:80"
+    depends_on:
+      ml-service:
+        condition: service_healthy
+    networks: [ipl-net]
+    restart: unless-stopped
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      tags:
+        - ipl/frontend:latest
+    image: ipl/frontend:${IMAGE_TAG:-1.0.0}
     container_name: ipl-frontend
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://php-backend:80}
     ports:
-      - "4200:80"
+      - "${FRONTEND_PORT:-4200}:80"
     depends_on:
-      backend:
+      php-backend:
         condition: service_healthy
+    networks: [ipl-net]
+    restart: unless-stopped
+
+networks:
+  ipl-net:
+    driver: bridge
+
+volumes:
+  php-data:

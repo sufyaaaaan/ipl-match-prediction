@@ -27,3 +27,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Never commit key material
+*.pem
+*.key

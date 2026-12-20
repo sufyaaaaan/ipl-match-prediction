@@ -3,10 +3,11 @@ server {
   root /usr/share/nginx/html;
   index index.html;
 
-  # Browser calls /api/*; nginx forwards to the Flask container on the compose network.
+  # The browser calls /api/*; nginx forwards to the PHP backend on the compose network.
   location /api/ {
-    proxy_pass http://backend:5000/api/;
+    proxy_pass ${API_UPSTREAM};
     proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
   }
 
   location / {

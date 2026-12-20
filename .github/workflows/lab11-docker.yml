@@ -1,0 +1,31 @@
+name: Lab 11 Docker (v1 and v2)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/lab11-docker-flask/**"
+      - ".github/workflows/lab11-docker.yml"
+  workflow_dispatch:
+
+jobs:
+  lab11:
+    name: v1 and v2 side by side
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both image versions
+        working-directory: labs/lab11-docker-flask
+        run: |
+          docker build --build-arg APP=app_v1.py -t flask-demo:v1 .
+          docker build -t flask-demo:v2 .
+          docker images flask-demo
+      - name: Run both containers concurrently
+        run: |
+          docker run -d -p 5000:5000 --name flask-container-v1 flask-demo:v1
+          docker run -d -p 5001:5000 --name flask-container-v2 flask-demo:v2
+          sleep 5
+          docker ps
+          curl -fsS http://localhost:5000
+          curl -fsS http://localhost:5001/info
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5000/info)" = 404

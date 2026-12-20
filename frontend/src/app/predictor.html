@@ -1,0 +1,56 @@
+  <form (ngSubmit)="submit()" #f="ngForm">
+    <h2>Match state ({{ fields.length }} inputs)</h2>
+    <div class="grid">
+      @for (field of fields; track field.name) {
+        <label [for]="'f-' + field.name">
+          {{ field.label }}
+          @if (field.kind === 'number') {
+            <input type="number" step="any" [name]="field.name" [id]="'f-' + field.name"
+                   [min]="field.min ?? null" [max]="field.max ?? null"
+                   [(ngModel)]="values[field.name]"
+                   [required]="field.required !== false" />
+          } @else {
+            <select [name]="field.name" [id]="'f-' + field.name" [(ngModel)]="values[field.name]"
+                    [required]="field.required !== false">
+              <option [ngValue]="null">Select…</option>
+              @for (option of field.options ?? []; track option) {
+                <option [ngValue]="option">{{ option }}</option>
+              }
+            </select>
+          }
+        </label>
+      }
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Predicting…' : 'Predict win probability' }}
+      </button>
+      <button type="button" class="secondary" (click)="loadExample()">Load example</button>
+    </div>
+  </form>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (result(); as r) {
+    <section class="result" aria-live="polite">
+      <h2>{{ r.label }}</h2>
+      <div class="bar" role="img" [attr.aria-label]="'Win probability ' + pct(r.win_probability)">
+        <div class="fill" [style.width.%]="r.win_probability * 100"></div>
+      </div>
+      <p>
+        Batting team win probability: <strong>{{ pct(r.win_probability) }}</strong>
+        · loss: {{ pct(r.lose_probability) }}
+      </p>
+      @if (r.derived) {
+        <p class="muted">
+          Run rate {{ r.derived['current_run_rate'] }} · {{ r.derived['balls_remaining_in_innings'] }} balls left ·
+          {{ r.derived['match_phase'] }} phase · {{ r.derived['run_rate_category'] }} scoring rate
+        </p>
+      }
+      @if (r.scenario_actual_outcome !== null && r.scenario_actual_outcome !== undefined) {
+        <p>Real outcome of this scenario: <strong>{{ r.scenario_actual_outcome ? 'batting team won' : 'batting team lost' }}</strong>
+          (model said: {{ r.prediction ? 'won' : 'lost' }})</p>
+      }
+      <p class="muted">Saved as prediction #{{ r.id }} · Model: {{ r.model }}. {{ r.disclaimer }}</p>
+    </section>
+  }

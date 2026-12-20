@@ -1,68 +1,164 @@
-# IPL Live Match Predictor
+# IPL Live Match Predictor - Multi-Technology DevOps & Reproducible Research Capstone
 
-End-to-end machine-learning project: predict the chance that the **batting side wins an IPL match**
-from the current ball-by-ball state. It covers the DevOps lab series: Git/GitHub, collaborative ML
-workflow, CI, Angular + Flask, Docker and Docker Compose.
+**Author:** Muhammad Sufyan Shafiq, 231982, BSSE-VII-B - Department of Creative Technologies, BSSE Semester VII (Fall 2026)
+**Repository:** https://github.com/sufyaaaaan/ipl-match-prediction (single monorepo; branches `main`, `develop`, `feature/*`)
 
+| Tier | Technology | Folder |
+|---|---|---|
+| User interface | Angular 22 (served by nginx) | [`frontend/`](frontend) |
+| Application backend | **PHP 8.3** (Composer, PHPUnit, PHPStan) on Apache, SQLite | [`backend-php/`](backend-php) |
+| Research model service | Python / Flask / scikit-learn Random Forest `.pkl` | [`ml-service/`](ml-service) (source in [`backend/`](backend)) |
+| Dataset | IPL ball-by-ball, 290,752 x 40 (documented sample committed) | [`dataset/`](dataset) |
+| Configuration management | Ansible | [`ansible/`](ansible) |
+| Journal manuscript | LaTeX (IEEEtran) + compiled PDF | [`paper/`](paper) |
+| Pipelines | GitHub Actions (3 + 2 supporting) | [`.github/workflows/`](.github/workflows) |
+
+The earlier lab series (Git, Flask+Angular, Docker, Pages) is documented in [docs/LABS.md](docs/LABS.md) and
+[docs/lab-readme.md](docs/lab-readme.md).
+
+---
+
+## 1. Research contribution and dataset
+
+**Title:** Dynamic IPL Match Outcome Prediction from Ball-by-Ball State using Random Forest and XGBoost.
+**Problem:** after any delivery of an IPL innings, estimate the probability that the batting side goes on to win.
+**Baseline literature:** ball-by-ball and pre-match IPL prediction studies (Goel et al., *J. Sports Analytics* 7(3), 2021;
+Srikantaiah et al., arXiv:2110.01395; Chakwate & Madhan, arXiv:2011.02122) - see
+[docs/research_validation.md](docs/research_validation.md).
+**Contribution:** (i) a match-grouped evaluation that avoids ball-by-ball leakage (XGBoost scores 0.905 accuracy on a random
+row split but 0.598 on held-out matches); (ii) a Random Forest model served through a production-style PHP + Angular + Docker
+pipeline with reproducible CI/CD, cloud deployment and Ansible configuration.
+
+**Dataset:** 290,752 rows x 40 columns, 1,198 matches, 2007/08-2025, target `target_team_won` (51.1 % / 48.9 %). The 104 MB file
+exceeds GitHub's 100 MB limit, so [`dataset/`](dataset) holds a seeded 5,000-row sample with the same schema, the 240-scenario catalogue
+used by the app, a [data dictionary](dataset/DATA_DICTIONARY.md) and validation scripts.
+
+**Empirical evaluation** (80/20 split holding out whole matches, seed 42; `output/model_results.csv`):
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| **Random Forest (selected)** | 0.6426 | 0.6356 | 0.6310 | 0.6333 | **0.7037** |
+| XGBoost | 0.5984 | 0.5900 | 0.5858 | 0.5879 | 0.6424 |
+
+Confusion matrices and ROC curves: [docs/figures/](docs/figures). Technical report: [docs/technical_report.md](docs/technical_report.md).
+These numbers describe this dataset and protocol only; the app is a research prototype, not betting advice.
+
+## 2. Multi-technology architecture
+
+```mermaid
+flowchart LR
+  B[Browser] -->|HTTP :4200 / :80| N["frontend<br/>nginx + Angular"]
+  N -->|"/api/* proxy"| P["php-backend<br/>Apache + PHP 8.3"]
+  P -->|"curl HTTP /predict /schema"| M["ml-service<br/>Flask + gunicorn + .pkl"]
+  P --- D[("SQLite volume<br/>users, sessions, catalog,<br/>prediction history")]
+  subgraph net["Docker bridge network ipl-net"]
+    N
+    P
+    M
+    D
+  end
 ```
-Browser (Angular, :4200)  -->  /api/predict  -->  Flask API (:5000)  -->  Random Forest pipeline (.pkl)
-```
 
-**Live static demo (form only, predictions disabled):** https://sufyaaaaan.github.io/ipl-match-prediction/
+* **Angular -> PHP:** the UI calls relative `/api/...`; nginx proxies to `php-backend` (`API_UPSTREAM`). The PHP API also answers
+  directly on `:8080` with CORS limited to `CORS_ORIGINS` (pre-flight, `Authorization` and `Content-Type` allowed).
+* **PHP -> Flask:** PHP owns accounts (bcrypt hashes, expiring bearer tokens), the catalogue and prediction history, then calls the model
+  service over the private network (`ML_SERVICE_URL=http://ml-service:5000`) and stores each result. Model validation errors become 422,
+  an outage becomes 502.
+* **Flask:** loads `ipl_best_model.pkl`, rebuilds 33 features from 14 raw inputs ([`backend/features.py`](backend/features.py)).
 
-## Dataset
-`IPL_Dynamic_Match_Prediction_Final_Dataset.csv`: 290,752 rows x 40 columns, target `target_team_won`
-(1 = batting team wins). The file (104 MB) is **not committed** (GitHub's limit is 100 MB). Place it at
-`data/ipl_dynamic_match_prediction.csv` to retrain. `data/fixture_rows.csv` (300 rows) is committed for tests.
-Literature validation and model rationale: [docs/research_validation.md](docs/research_validation.md).
+PHP endpoints: `GET /api/health|hello|schema|matches|matches/{id}`, `POST /api/auth/register|login|logout`, `GET /api/auth/me`,
+`POST /api/predict` (auth), `GET /api/predictions[/{id}]` (auth).
 
-## Models and results (80/20, whole matches held out)
-Two models were trained and compared (Random Forest, XGBoost) on 33 model features.
+## 3. Local and Docker Compose guide
 
-| Experiment | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
-|------------|-------|---------:|----------:|-------:|---:|--------:|
-| baseline | Random Forest | 0.6438 | 0.6347 | 0.6403 | 0.6375 | 0.7021 |
-| baseline | XGBoost | 0.5984 | 0.5900 | 0.5858 | 0.5879 | 0.6424 |
-| tuned-rf | **Random Forest** | 0.6426 | 0.6356 | 0.6310 | 0.6333 | **0.7037** |
-| tuned-rf | XGBoost | 0.5984 | 0.5900 | 0.5858 | 0.5879 | 0.6424 |
-
-The tuned Random Forest changed results by under one percentage point ([comparison](docs/model_comparison.md)).
-
-**Selected model: Random Forest (tuned-rf)**, saved to `backend/models/ipl_best_model.pkl`.
-A plain random row split gives XGBoost 0.905 accuracy because rows from the same match leak between
-train and test; that number is *not* a fair estimate, which is why matches are grouped.
-Confusion matrices and ROC curves are in `docs/figures/`; raw numbers in `output/model_results.csv`.
-These are results for this dataset and evaluation only, not a general claim about match prediction.
-
-## Run locally
+### Docker Compose (one command)
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r backend/requirements.txt
-python backend/app.py                       # Terminal 1 - API on :5000
-cd frontend && npm ci
-npx ng serve --proxy-config proxy.conf.json # Terminal 2 - UI on :4200
+cp .env.example .env            # optional: every variable has a default; edit ports/origins here
+docker compose up -d --build    # builds ml-service, php-backend, frontend and starts them in dependency order
+docker compose ps               # all three should be (healthy)
+tests/e2e/e2e.sh                # 33 end-to-end checks against the running stack
+docker compose down             # add -v to also delete the SQLite volume
 ```
-Retrain: `python ml/train.py` (needs the dataset). API check:
-`curl -X POST localhost:5000/predict -H "Content-Type: application/json" --data-binary @backend/test_payload.json`
+UI http://localhost:4200 - PHP API http://localhost:8080/api/health - model service http://localhost:5100/health.
+macOS reserves port 5000 (AirPlay), hence the `ML_PORT=5100` default. Images are tagged `ipl/<service>:${IMAGE_TAG}` (default
+`1.0.0`) and `:latest`. All runtime settings come from `.env` ([`.env.example`](.env.example) documents each one; no secrets are needed).
 
-## Run with Docker
+### Without Docker
 ```bash
-docker compose up --build      # on macOS use BACKEND_PORT=5004 (AirPlay owns :5000). UI http://localhost:4200, API http://localhost:5000/health
-docker compose down
+# model service
+python -m venv .venv && source .venv/bin/activate && pip install -r backend/requirements.txt
+HOST=127.0.0.1 python backend/app.py &                                   # :5000
+# PHP backend (needs PHP >= 8.2 with curl + pdo_sqlite, and Composer)
+cd backend-php && composer install
+ML_SERVICE_URL=http://127.0.0.1:5000 CORS_ORIGINS=http://localhost:4200 php -S 127.0.0.1:8080 -t public &
+# frontend (dev server proxies /api to :8080)
+cd ../frontend && npm ci && npm start                                    # :4200
 ```
+Tests: `cd backend-php && composer lint && composer stan && composer test` - `cd frontend && npm run lint && npm test -- --watch=false` -
+`python -m pytest -q backend/tests && python -m unittest discover -s tests`.
 
-## Tests
+## 4. Decoupled and combined CI/CD evidence
+
+| Pipeline | File | Trigger (path filter) | What it does |
+|---|---|---|---|
+| 1 Backend | [`backend-ci.yml`](.github/workflows/backend-ci.yml) | `backend-php/**` only | setup PHP 8.3, `composer install`, `php -l`, PHPStan level 8, PHPUnit (13 tests), archive build |
+| 2 Frontend | [`frontend-ci.yml`](.github/workflows/frontend-ci.yml) | `frontend/**` only | setup Node 24, `npm ci`, ESLint, unit tests (8), production build |
+| 3 Integration | [`integration-e2e.yml`](.github/workflows/integration-e2e.yml) | every push/PR to `main`/`develop` | `docker compose up -d --build --wait`, 33 E2E assertions; **`deploy` job `needs: e2e`** |
+
+Supporting: [`ml-ci.yml`](.github/workflows/ml-ci.yml) (Flask/feature tests), [`python-test.yml`](.github/workflows/python-test.yml) (Lab 4),
+[`lab11-docker.yml`](.github/workflows/lab11-docker.yml), [`pages.yml`](.github/workflows/pages.yml) (static demo).
+
+**Failure isolation.** The first two workflows have disjoint path filters and no shared jobs, so a PHP failure cannot start, pass or fail
+the frontend pipeline. This is demonstrated on the branch `feature/php-failure-isolation` (see
+[docs/evidence/failure-isolation.md](docs/evidence/failure-isolation.md)). **Deployment gate:** the `deploy` job lists `needs: e2e` and only runs on
+`main` when the repository variable `DEPLOY_ENABLED=true`, so any failed E2E assertion blocks it.
+
+Green runs (real GitHub Actions pages):
+
+![backend-ci](docs/evidence/actions-backend-ci.png)
+![frontend-ci](docs/evidence/actions-frontend-ci.png)
+![integration-e2e](docs/evidence/actions-integration-e2e.png)
+
+Local evidence: [`docker compose ps` + image tags](docs/evidence/docker-compose-ps.txt), [E2E run](docs/evidence/e2e-local-run.txt),
+[PHPUnit + PHPStan](docs/evidence/phpunit.txt). UI flow (register -> sign in -> catalogue -> prediction -> history):
+![sign in](docs/evidence/ui-1-signin.png) ![catalog](docs/evidence/ui-2-catalog.png)
+![prediction](docs/evidence/ui-3-prediction.png) ![history](docs/evidence/ui-4-history.png)
+
+## 5. AWS EC2 and Ansible proof of work
+
+### AWS EC2
+See [infra/aws/README.md](infra/aws/README.md) for the exact runbook. Summary of the design: Ubuntu 24.04 EC2 instance, key-pair SSH,
+Docker Engine + Compose plugin installed by [`bootstrap.sh`](infra/aws/bootstrap.sh), the stack started with
+`docker compose` using [`compose.prod.yaml`](compose.prod.yaml) so only nginx on port 80 is published (PHP and Flask bind to loopback).
+Security group inbound rules: **22/tcp from the operator's IP only, 80/tcp and 443/tcp from anywhere; nothing else.**
+
+AWS_EVIDENCE_PLACEHOLDER
+
+### Ansible
 ```bash
-python -m pytest -q backend/tests            # API + feature-derivation tests
-python -m unittest discover -s tests -v      # Lab 4 utility tests
-cd frontend && npm test -- --watch=false     # Angular unit tests
+python -m venv ~/.venvs-ansible && ~/.venvs-ansible/bin/pip install ansible-core
+ansible-galaxy collection install -r ansible/requirements.yml
+cd ansible && ansible-playbook install_monitoring.yml       # installs + verifies htop and curl in all three containers
 ```
+[`inventory.ini`](ansible/inventory.ini) targets `ipl-ml-service`, `ipl-php-backend` and `ipl-frontend` through the
+`community.docker.docker` connection plugin (set `DOCKER_HOST=ssh://ubuntu@<ec2-ip>` to run it against the EC2 host). The images contain no Python,
+so [`install_monitoring.yml`](ansible/install_monitoring.yml) uses `raw`, detects `apt`/`apk`, and verifies each tool. Captured output:
+[first run - `changed=1` per container](docs/ansible_run1.txt), [second run - `changed=0` (idempotent)](docs/ansible_run2.txt).
+
+## 6. Research manuscript and citation
+
+* Source: [`paper/Journal_Manuscript.tex`](paper/Journal_Manuscript.tex), [`paper/references.bib`](paper/references.bib), [`paper/figures/`](paper/figures)
+* **Compiled PDF:** [`paper/Journal_Manuscript.pdf`](paper/Journal_Manuscript.pdf) (IEEEtran journal class; compile with `tectonic paper/Journal_Manuscript.tex` or upload `paper/` to Overleaf)
+* Cite as: M. S. Shafiq, "Dynamic IPL Match Outcome Prediction from Ball-by-Ball State: A Reproducible Random Forest and XGBoost System with a
+  PHP/Angular/Docker/AWS Delivery Pipeline," BSSE Semester VII capstone manuscript, Dept. of Creative Technologies, 2026. Formatted for IEEE journals (IEEEtran); not yet submitted to a journal.
 
 ## Repository layout
-`backend/` Flask API, features, model | `frontend/` Angular app | `ml/` EDA + training |
-`output/` metrics CSVs | `docs/` research notes, figures, lab evidence | `labs/lab11-docker-flask/` Lab 11 |
-`.github/workflows/` CI | `compose.yaml` Docker Compose.
+```
+backend-php/  ml-service/  frontend/  dataset/  ansible/  paper/  infra/aws/  tests/e2e/
+backend/ (Flask model code, reused by ml-service)   ml/ (EDA + training)   docs/   labs/   output/
+.github/workflows/{backend-ci,frontend-ci,integration-e2e}.yml   compose.yaml   compose.prod.yaml   .env.example
+```
 
 ## Limitations
-Research/teaching prototype. Ball-by-ball state does not capture the chase target, player quality,
-or pitch conditions, so accuracy is modest (about 64% on unseen matches). Not betting advice.
+Ball-by-ball state omits the chase target, player quality and pitch, so accuracy on unseen matches is modest (about 64 %). Authentication is
+opaque server-side tokens in SQLite - fine for a prototype, not a hardened identity system. Not betting advice.

@@ -1,0 +1,59 @@
+name: Backend CI (PHP)
+
+# Pipeline 1 - runs ONLY for PHP backend changes, independent of the frontend pipeline.
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+    paths:
+      - "backend-php/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "backend-php/**"
+      - ".github/workflows/backend-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  php:
+    name: Lint, static analysis, PHPUnit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-php
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, pdo_sqlite, mbstring
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies (composer install)
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Syntax check (php -l)
+        run: composer lint
+
+      - name: Static analysis (PHPStan level 8)
+        run: composer stan
+
+      - name: Unit and API tests (PHPUnit)
+        run: composer test
+
+      - name: Archive build artifact
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress
+          mkdir -p ../dist && zip -qr ../dist/backend-php.zip src public resources vendor composer.json composer.lock
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backend-php-build
+          path: dist/backend-php.zip
