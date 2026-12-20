@@ -1,0 +1,241 @@
+id,season_year,venue,batting_team,bowling_team,toss_winner,toss_decision,over,ball_in_over,current_score,wickets_lost,last_5_runs,last_5_wickets,actual_outcome
+1,2007,Dr DY Patil Sports Academy,Delhi Daredevils,Mumbai Indians,Delhi Daredevils,field,0,4,2,0,2,0,0
+2,2007,Dr DY Patil Sports Academy,Delhi Daredevils,Mumbai Indians,Delhi Daredevils,field,15,4,117,5,6,0,0
+3,2007,Feroz Shah Kotla,Royal Challengers Bangalore,Delhi Daredevils,Royal Challengers Bangalore,field,11,6,106,3,9,0,0
+4,2007,M Chinnaswamy Stadium,Royal Challengers Bangalore,Delhi Daredevils,Delhi Daredevils,field,15,6,102,4,5,1,0
+5,2007,"MA Chidambaram Stadium, Chepauk",Kolkata Knight Riders,Chennai Super Kings,Kolkata Knight Riders,bat,1,2,8,0,5,0,0
+6,2007,"Punjab Cricket Association Stadium, Mohali",Kings XI Punjab,Royal Challengers Bangalore,Royal Challengers Bangalore,bat,3,4,17,0,1,0,1
+7,2007,"Punjab Cricket Association Stadium, Mohali",Kings XI Punjab,Rajasthan Royals,Rajasthan Royals,field,14,3,136,1,3,1,1
+8,2007,"Punjab Cricket Association Stadium, Mohali",Kings XI Punjab,Chennai Super Kings,Chennai Super Kings,bat,2,1,17,0,7,0,0
+9,2007,Sawai Mansingh Stadium,Royal Challengers Bangalore,Rajasthan Royals,Royal Challengers Bangalore,field,5,5,19,3,3,0,0
+10,2007,Wankhede Stadium,Kings XI Punjab,Mumbai Indians,Mumbai Indians,field,14,3,126,1,10,0,1
+11,2009,Brabourne Stadium,Delhi Daredevils,Mumbai Indians,Mumbai Indians,bat,18,5,128,7,4,0,0
+12,2009,Buffalo Park,Chennai Super Kings,Deccan Chargers,Chennai Super Kings,bat,3,2,25,0,6,0,1
+13,2009,Buffalo Park,Delhi Daredevils,Mumbai Indians,Mumbai Indians,bat,1,4,9,0,8,0,1
+14,2009,De Beers Diamond Oval,Chennai Super Kings,Rajasthan Royals,Rajasthan Royals,bat,0,2,2,0,2,0,1
+15,2009,De Beers Diamond Oval,Deccan Chargers,Rajasthan Royals,Deccan Chargers,bat,14,3,102,4,10,0,1
+16,2009,Dr DY Patil Sports Academy,Royal Challengers Bangalore,Deccan Chargers,Deccan Chargers,bat,2,5,14,0,0,0,1
+17,2009,Dr DY Patil Sports Academy,Kolkata Knight Riders,Deccan Chargers,Deccan Chargers,field,1,3,5,2,5,0,1
+18,2009,Dr DY Patil Sports Academy,Chennai Super Kings,Deccan Chargers,Chennai Super Kings,bat,5,4,36,3,8,1,1
+19,2009,Eden Gardens,Rajasthan Royals,Kolkata Knight Riders,Rajasthan Royals,bat,16,1,105,6,3,1,0
+20,2009,Eden Gardens,Kolkata Knight Riders,Delhi Daredevils,Kolkata Knight Riders,bat,10,6,94,0,9,0,1
+21,2009,Eden Gardens,Deccan Chargers,Kolkata Knight Riders,Kolkata Knight Riders,bat,11,6,95,2,3,0,0
+22,2009,Kingsmead,Kings XI Punjab,Mumbai Indians,Kings XI Punjab,bat,5,2,23,2,5,0,1
+23,2009,Kingsmead,Rajasthan Royals,Kings XI Punjab,Kings XI Punjab,field,18,5,190,3,13,0,1
+24,2009,Kingsmead,Mumbai Indians,Kings XI Punjab,Kings XI Punjab,bat,2,6,7,2,2,0,0
+25,2009,Kingsmead,Kings XI Punjab,Rajasthan Royals,Kings XI Punjab,field,5,5,29,3,4,0,0
+26,2009,Kingsmead,Kings XI Punjab,Royal Challengers Bangalore,Royal Challengers Bangalore,bat,1,2,4,0,3,0,1
+27,2009,M Chinnaswamy Stadium,Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,field,11,6,83,2,2,1,1
+28,2009,"MA Chidambaram Stadium, Chepauk",Royal Challengers Bangalore,Chennai Super Kings,Royal Challengers Bangalore,bat,7,4,56,2,2,1,0
+29,2009,"MA Chidambaram Stadium, Chepauk",Chennai Super Kings,Deccan Chargers,Deccan Chargers,bat,2,1,12,1,8,1,0
+30,2009,New Wanderers Stadium,Chennai Super Kings,Delhi Daredevils,Delhi Daredevils,field,1,4,14,0,8,0,1
+31,2009,New Wanderers Stadium,Royal Challengers Bangalore,Chennai Super Kings,Royal Challengers Bangalore,field,16,6,126,4,14,0,1
+32,2009,New Wanderers Stadium,Chennai Super Kings,Royal Challengers Bangalore,Royal Challengers Bangalore,field,6,1,52,0,2,0,0
+33,2009,Newlands,Mumbai Indians,Chennai Super Kings,Chennai Super Kings,field,9,1,56,1,7,0,1
+34,2009,"Punjab Cricket Association Stadium, Mohali",Delhi Daredevils,Kings XI Punjab,Delhi Daredevils,field,5,3,31,2,3,0,1
+35,2009,"Punjab Cricket Association Stadium, Mohali",Kings XI Punjab,Royal Challengers Bangalore,Kings XI Punjab,bat,7,1,50,1,7,0,0
+36,2009,"Punjab Cricket Association Stadium, Mohali",Mumbai Indians,Kings XI Punjab,Mumbai Indians,bat,0,1,1,0,1,0,0
+37,2009,St George's Park,Delhi Daredevils,Royal Challengers Bangalore,Royal Challengers Bangalore,bat,19,5,149,4,9,0,1
+38,2009,SuperSport Park,Mumbai Indians,Deccan Chargers,Deccan Chargers,bat,4,2,20,2,8,0,0
+39,2009,SuperSport Park,Rajasthan Royals,Delhi Daredevils,Delhi Daredevils,bat,4,6,25,1,5,0,1
+40,2009,SuperSport Park,Kings XI Punjab,Chennai Super Kings,Chennai Super Kings,bat,6,6,55,2,2,1,0
+41,2009,SuperSport Park,Chennai Super Kings,Kings XI Punjab,Chennai Super Kings,bat,0,2,0,1,0,1,1
+42,2011,Dr DY Patil Sports Academy,Kings XI Punjab,Pune Warriors,Kings XI Punjab,bat,14,4,61,6,2,0,0
+43,2011,Dr DY Patil Sports Academy,Pune Warriors,Kings XI Punjab,Kings XI Punjab,bat,9,2,71,3,3,1,1
+44,2011,Dr DY Patil Sports Academy,Pune Warriors,Kolkata Knight Riders,Kolkata Knight Riders,field,1,5,10,1,1,1,0
+45,2011,Eden Gardens,Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,bat,1,1,2,0,2,0,0
+46,2011,Eden Gardens,Kolkata Knight Riders,Deccan Chargers,Kolkata Knight Riders,bat,14,2,103,2,9,0,1
+47,2011,M Chinnaswamy Stadium,Chennai Super Kings,Royal Challengers Bangalore,Royal Challengers Bangalore,field,15,6,79,6,5,1,0
+48,2011,Nehru Stadium,Deccan Chargers,Kochi Tuskers Kerala,Kochi Tuskers Kerala,field,15,5,94,3,11,0,1
+49,2011,Nehru Stadium,Kochi Tuskers Kerala,Royal Challengers Bangalore,Kochi Tuskers Kerala,bat,3,3,32,0,7,0,0
+50,2011,"Punjab Cricket Association Stadium, Mohali",Kings XI Punjab,Chennai Super Kings,Kings XI Punjab,field,15,6,150,4,12,0,1
+51,2011,"Rajiv Gandhi International Stadium, Uppal",Deccan Chargers,Kings XI Punjab,Kings XI Punjab,field,12,3,95,3,4,1,0
+52,2011,"Rajiv Gandhi International Stadium, Uppal",Royal Challengers Bangalore,Deccan Chargers,Royal Challengers Bangalore,field,19,4,137,9,2,1,0
+53,2011,Sawai Mansingh Stadium,Rajasthan Royals,Delhi Daredevils,Delhi Daredevils,bat,15,5,121,4,2,1,1
+54,2011,Wankhede Stadium,Deccan Chargers,Mumbai Indians,Deccan Chargers,bat,9,4,53,2,2,0,1
+55,2012,Feroz Shah Kotla,Delhi Daredevils,Deccan Chargers,Deccan Chargers,bat,7,3,46,3,7,0,1
+56,2012,Feroz Shah Kotla,Kings XI Punjab,Delhi Daredevils,Kings XI Punjab,bat,6,3,51,2,7,0,0
+57,2012,M Chinnaswamy Stadium,Deccan Chargers,Royal Challengers Bangalore,Royal Challengers Bangalore,field,14,3,105,1,10,0,0
+58,2012,"MA Chidambaram Stadium, Chepauk",Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,bat,17,6,116,4,5,0,0
+59,2012,"MA Chidambaram Stadium, Chepauk",Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,bat,16,5,108,4,8,0,0
+60,2012,"Punjab Cricket Association Stadium, Mohali",Kolkata Knight Riders,Kings XI Punjab,Kings XI Punjab,bat,2,6,18,0,0,0,1
+61,2012,"Punjab Cricket Association Stadium, Mohali",Kings XI Punjab,Rajasthan Royals,Rajasthan Royals,bat,2,2,9,1,1,0,0
+62,2012,Sawai Mansingh Stadium,Rajasthan Royals,Kolkata Knight Riders,Kolkata Knight Riders,field,13,4,98,3,13,0,1
+63,2012,Wankhede Stadium,Mumbai Indians,Kolkata Knight Riders,Mumbai Indians,field,10,5,60,1,2,0,0
+64,2013,Eden Gardens,Kolkata Knight Riders,Chennai Super Kings,Kolkata Knight Riders,bat,17,4,107,9,9,1,0
+65,2013,Feroz Shah Kotla,Delhi Daredevils,Kings XI Punjab,Kings XI Punjab,field,10,5,61,3,8,0,0
+66,2013,Feroz Shah Kotla,Kings XI Punjab,Delhi Daredevils,Kings XI Punjab,field,13,3,97,4,3,0,1
+67,2013,JSCA International Stadium Complex,Kolkata Knight Riders,Pune Warriors,Kolkata Knight Riders,field,14,4,115,3,9,0,0
+68,2013,JSCA International Stadium Complex,Royal Challengers Bangalore,Kolkata Knight Riders,Kolkata Knight Riders,field,16,6,98,5,2,1,0
+69,2013,M Chinnaswamy Stadium,Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,field,4,3,19,1,0,0,1
+70,2013,"MA Chidambaram Stadium, Chepauk",Rajasthan Royals,Chennai Super Kings,Rajasthan Royals,bat,8,2,74,1,3,0,0
+71,2013,Sawai Mansingh Stadium,Chennai Super Kings,Rajasthan Royals,Rajasthan Royals,field,10,4,80,0,7,0,0
+72,2013,Sawai Mansingh Stadium,Rajasthan Royals,Kings XI Punjab,Rajasthan Royals,field,12,5,77,3,3,0,1
+73,2013,Sawai Mansingh Stadium,Kolkata Knight Riders,Rajasthan Royals,Kolkata Knight Riders,field,2,4,19,0,2,0,0
+74,2013,Subrata Roy Sahara Stadium,Pune Warriors,Mumbai Indians,Pune Warriors,bat,14,4,86,5,1,1,0
+75,2013,Wankhede Stadium,Rajasthan Royals,Mumbai Indians,Rajasthan Royals,field,13,6,93,6,5,1,0
+76,2013,Wankhede Stadium,Mumbai Indians,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,10,6,79,1,8,0,1
+77,2014,Dubai International Cricket Stadium,Chennai Super Kings,Rajasthan Royals,Rajasthan Royals,field,8,4,64,3,3,1,1
+78,2014,Dubai International Cricket Stadium,Kings XI Punjab,Royal Challengers Bangalore,Kings XI Punjab,field,2,3,12,0,6,0,1
+79,2014,Dubai International Cricket Stadium,Chennai Super Kings,Rajasthan Royals,Rajasthan Royals,field,7,2,59,1,8,0,1
+80,2014,Dubai International Cricket Stadium,Kings XI Punjab,Royal Challengers Bangalore,Kings XI Punjab,field,7,3,40,3,4,1,1
+81,2014,M Chinnaswamy Stadium,Chennai Super Kings,Royal Challengers Bangalore,Chennai Super Kings,field,12,3,96,2,4,0,1
+82,2014,"Sardar Patel Stadium, Motera",Mumbai Indians,Rajasthan Royals,Mumbai Indians,bat,14,5,120,0,4,0,1
+83,2014,Sharjah Cricket Stadium,Chennai Super Kings,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,12,6,102,1,8,0,1
+84,2014,Sharjah Cricket Stadium,Chennai Super Kings,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,6,3,50,0,5,0,1
+85,2014,Sheikh Zayed Stadium,Rajasthan Royals,Sunrisers Hyderabad,Rajasthan Royals,field,1,2,8,1,4,0,1
+86,2014,Sheikh Zayed Stadium,Kolkata Knight Riders,Mumbai Indians,Kolkata Knight Riders,bat,18,4,145,3,8,1,1
+87,2015,Brabourne Stadium,Delhi Daredevils,Rajasthan Royals,Delhi Daredevils,field,4,3,32,2,1,1,0
+88,2015,Brabourne Stadium,Sunrisers Hyderabad,Rajasthan Royals,Rajasthan Royals,field,14,6,128,3,12,1,1
+89,2015,Eden Gardens,Chennai Super Kings,Kolkata Knight Riders,Kolkata Knight Riders,field,2,5,31,1,8,0,0
+90,2015,M Chinnaswamy Stadium,Sunrisers Hyderabad,Royal Challengers Bangalore,Sunrisers Hyderabad,field,5,6,65,0,7,0,1
+91,2015,M Chinnaswamy Stadium,Royal Challengers Bangalore,Kings XI Punjab,Kings XI Punjab,field,3,6,49,0,4,0,1
+92,2015,"MA Chidambaram Stadium, Chepauk",Royal Challengers Bangalore,Chennai Super Kings,Chennai Super Kings,bat,5,4,38,3,4,2,0
+93,2015,"Punjab Cricket Association Stadium, Mohali",Mumbai Indians,Kings XI Punjab,Mumbai Indians,bat,15,1,124,1,4,0,1
+94,2015,"Rajiv Gandhi International Stadium, Uppal",Kings XI Punjab,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,4,1,37,0,11,0,0
+95,2015,Wankhede Stadium,Mumbai Indians,Chennai Super Kings,Mumbai Indians,bat,2,4,6,1,4,0,0
+96,2015,Wankhede Stadium,Delhi Daredevils,Mumbai Indians,Delhi Daredevils,bat,19,2,143,6,1,1,0
+97,2015,Wankhede Stadium,Mumbai Indians,Kings XI Punjab,Mumbai Indians,field,13,4,59,5,11,0,0
+98,2016,Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium,Rising Pune Supergiants,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,4,1,19,2,9,1,0
+99,2016,Eden Gardens,Kolkata Knight Riders,Delhi Daredevils,Kolkata Knight Riders,field,8,4,55,0,4,0,1
+100,2016,Eden Gardens,Kolkata Knight Riders,Kings XI Punjab,Kings XI Punjab,field,6,1,40,0,7,0,1
+101,2016,Eden Gardens,Kolkata Knight Riders,Kings XI Punjab,Kings XI Punjab,field,17,4,142,2,5,0,1
+102,2016,Eden Gardens,Kolkata Knight Riders,Gujarat Lions,Gujarat Lions,field,7,6,40,4,7,0,0
+103,2016,Eden Gardens,Kolkata Knight Riders,Royal Challengers Bangalore,Royal Challengers Bangalore,field,2,5,18,1,4,1,0
+104,2016,Feroz Shah Kotla,Delhi Daredevils,Kolkata Knight Riders,Kolkata Knight Riders,field,19,4,182,6,9,1,1
+105,2016,Feroz Shah Kotla,Kolkata Knight Riders,Sunrisers Hyderabad,Kolkata Knight Riders,field,8,1,57,2,4,0,0
+106,2016,Feroz Shah Kotla,Kolkata Knight Riders,Delhi Daredevils,Kolkata Knight Riders,field,8,1,61,3,8,1,0
+107,2016,Feroz Shah Kotla,Kings XI Punjab,Delhi Daredevils,Delhi Daredevils,field,3,1,12,1,0,0,0
+108,2016,M Chinnaswamy Stadium,Sunrisers Hyderabad,Royal Challengers Bangalore,Sunrisers Hyderabad,field,7,6,77,1,14,0,0
+109,2016,"Punjab Cricket Association IS Bindra Stadium, Mohali",Kolkata Knight Riders,Kings XI Punjab,Kolkata Knight Riders,field,2,4,25,0,9,0,1
+110,2016,"Punjab Cricket Association IS Bindra Stadium, Mohali",Kings XI Punjab,Rising Pune Supergiants,Rising Pune Supergiants,bat,11,3,90,0,11,0,1
+111,2016,"Rajiv Gandhi International Stadium, Uppal",Sunrisers Hyderabad,Gujarat Lions,Sunrisers Hyderabad,field,7,3,41,2,2,0,1
+112,2016,"Rajiv Gandhi International Stadium, Uppal",Sunrisers Hyderabad,Gujarat Lions,Sunrisers Hyderabad,field,18,3,115,5,7,0,1
+113,2016,"Rajiv Gandhi International Stadium, Uppal",Kolkata Knight Riders,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,3,5,25,0,6,0,1
+114,2016,Saurashtra Cricket Association Stadium,Rising Pune Supergiants,Gujarat Lions,Rising Pune Supergiants,bat,14,2,114,2,2,1,0
+115,2016,Wankhede Stadium,Gujarat Lions,Mumbai Indians,Gujarat Lions,field,9,4,68,2,3,0,1
+116,2017,Eden Gardens,Gujarat Lions,Kolkata Knight Riders,Gujarat Lions,field,5,6,71,1,9,0,1
+117,2017,Feroz Shah Kotla,Delhi Daredevils,Royal Challengers Bangalore,Royal Challengers Bangalore,bat,2,6,17,1,4,0,0
+118,2017,Feroz Shah Kotla,Delhi Daredevils,Royal Challengers Bangalore,Royal Challengers Bangalore,bat,3,6,25,1,8,0,0
+119,2017,Feroz Shah Kotla,Delhi Daredevils,Mumbai Indians,Delhi Daredevils,field,12,2,65,9,3,0,0
+120,2017,Green Park,Gujarat Lions,Sunrisers Hyderabad,Sunrisers Hyderabad,field,19,4,154,10,1,3,0
+121,2017,M Chinnaswamy Stadium,Royal Challengers Bangalore,Kolkata Knight Riders,Kolkata Knight Riders,field,3,1,22,2,5,1,0
+122,2017,M Chinnaswamy Stadium,Royal Challengers Bangalore,Mumbai Indians,Mumbai Indians,field,4,3,32,0,6,0,0
+123,2017,Maharashtra Cricket Association Stadium,Rising Pune Supergiant,Gujarat Lions,Rising Pune Supergiant,field,5,5,42,4,5,1,1
+124,2017,Maharashtra Cricket Association Stadium,Rising Pune Supergiant,Sunrisers Hyderabad,Rising Pune Supergiant,field,6,2,56,1,11,0,1
+125,2017,"Punjab Cricket Association IS Bindra Stadium, Mohali",Kolkata Knight Riders,Kings XI Punjab,Kolkata Knight Riders,field,6,6,64,1,2,0,0
+126,2017,"Rajiv Gandhi International Stadium, Uppal",Rising Pune Supergiant,Sunrisers Hyderabad,Sunrisers Hyderabad,field,11,4,70,2,5,0,1
+127,2017,Saurashtra Cricket Association Stadium,Kolkata Knight Riders,Gujarat Lions,Kolkata Knight Riders,field,10,4,117,0,5,0,1
+128,2018,Arun Jaitley Stadium,Kolkata Knight Riders,Delhi Daredevils,Kolkata Knight Riders,field,11,1,89,5,5,0,0
+129,2018,Holkar Cricket Stadium,Rajasthan Royals,Kings XI Punjab,Kings XI Punjab,field,11,2,86,3,3,1,0
+130,2018,Holkar Cricket Stadium,Mumbai Indians,Kings XI Punjab,Mumbai Indians,field,8,4,53,1,5,0,1
+131,2018,M.Chinnaswamy Stadium,Sunrisers Hyderabad,Royal Challengers Bangalore,Sunrisers Hyderabad,field,5,1,47,1,8,1,0
+132,2018,Maharashtra Cricket Association Stadium,Sunrisers Hyderabad,Chennai Super Kings,Chennai Super Kings,field,9,6,53,1,3,0,0
+133,2018,Maharashtra Cricket Association Stadium,Chennai Super Kings,Rajasthan Royals,Rajasthan Royals,field,0,4,9,0,9,0,1
+134,2018,Maharashtra Cricket Association Stadium,Sunrisers Hyderabad,Chennai Super Kings,Chennai Super Kings,field,11,6,79,1,12,0,0
+135,2018,Maharashtra Cricket Association Stadium,Royal Challengers Bangalore,Chennai Super Kings,Chennai Super Kings,field,9,6,68,3,7,0,0
+136,2018,Punjab Cricket Association IS Bindra Stadium,Delhi Daredevils,Kings XI Punjab,Kings XI Punjab,field,2,3,12,1,3,1,0
+137,2018,Sawai Mansingh Stadium,Kolkata Knight Riders,Rajasthan Royals,Kolkata Knight Riders,field,18,3,154,3,5,0,1
+138,2018,Sawai Mansingh Stadium,Rajasthan Royals,Kings XI Punjab,Rajasthan Royals,bat,2,5,34,0,9,0,1
+139,2018,Sawai Mansingh Stadium,Sunrisers Hyderabad,Rajasthan Royals,Sunrisers Hyderabad,bat,0,1,1,0,1,0,1
+140,2018,Wankhede Stadium,Mumbai Indians,Sunrisers Hyderabad,Mumbai Indians,field,15,5,79,7,2,1,0
+141,2018,Wankhede Stadium,Kings XI Punjab,Mumbai Indians,Kings XI Punjab,field,19,6,171,4,4,0,0
+142,2018,Wankhede Stadium,Mumbai Indians,Kolkata Knight Riders,Kolkata Knight Riders,field,4,5,41,0,9,0,1
+143,2019,Arun Jaitley Stadium,Chennai Super Kings,Delhi Capitals,Delhi Capitals,bat,1,1,11,0,10,0,1
+144,2019,Arun Jaitley Stadium,Delhi Capitals,Sunrisers Hyderabad,Sunrisers Hyderabad,field,8,1,48,2,3,0,0
+145,2019,Arun Jaitley Stadium,Chennai Super Kings,Delhi Capitals,Delhi Capitals,bat,9,5,96,2,11,0,1
+146,2019,Eden Gardens,Kings XI Punjab,Kolkata Knight Riders,Kings XI Punjab,field,5,5,48,2,7,0,0
+147,2019,Eden Gardens,Royal Challengers Bangalore,Kolkata Knight Riders,Kolkata Knight Riders,field,2,3,11,0,5,0,1
+148,2019,MA Chidambaram Stadium,Rajasthan Royals,Chennai Super Kings,Rajasthan Royals,field,6,5,47,3,4,0,0
+149,2019,MA Chidambaram Stadium,Chennai Super Kings,Mumbai Indians,Chennai Super Kings,bat,10,6,58,3,8,0,0
+150,2019,MA Chidambaram Stadium,Chennai Super Kings,Kings XI Punjab,Chennai Super Kings,bat,15,5,109,3,7,0,1
+151,2019,MA Chidambaram Stadium,Delhi Capitals,Chennai Super Kings,Delhi Capitals,field,0,3,4,0,4,0,0
+152,2019,MA Chidambaram Stadium,Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,field,15,5,89,3,8,0,1
+153,2019,Punjab Cricket Association IS Bindra Stadium,Sunrisers Hyderabad,Kings XI Punjab,Kings XI Punjab,field,5,4,25,1,5,0,0
+154,2019,Rajiv Gandhi International Stadium,Sunrisers Hyderabad,Chennai Super Kings,Chennai Super Kings,bat,10,3,92,2,9,0,1
+155,2019,Sawai Mansingh Stadium,Delhi Capitals,Rajasthan Royals,Delhi Capitals,field,10,3,87,2,7,0,1
+156,2020,Dubai International Cricket Stadium,Royal Challengers Bangalore,Chennai Super Kings,Royal Challengers Bangalore,bat,0,1,0,0,0,0,1
+157,2020,Dubai International Cricket Stadium,Royal Challengers Bangalore,Chennai Super Kings,Royal Challengers Bangalore,bat,6,4,46,2,6,1,0
+158,2020,Dubai International Cricket Stadium,Sunrisers Hyderabad,Kings XI Punjab,Sunrisers Hyderabad,field,0,4,3,0,3,0,0
+159,2020,Dubai International Cricket Stadium,Rajasthan Royals,Sunrisers Hyderabad,Sunrisers Hyderabad,field,18,3,135,5,11,1,0
+160,2020,Dubai International Cricket Stadium,Sunrisers Hyderabad,Kings XI Punjab,Sunrisers Hyderabad,field,6,3,56,0,4,0,0
+161,2020,Dubai International Cricket Stadium,Royal Challengers Bangalore,Delhi Capitals,Royal Challengers Bangalore,field,8,6,57,3,4,0,0
+162,2020,Sharjah Cricket Stadium,Sunrisers Hyderabad,Mumbai Indians,Mumbai Indians,bat,11,5,109,2,7,0,0
+163,2020,Sharjah Cricket Stadium,Mumbai Indians,Sunrisers Hyderabad,Mumbai Indians,bat,2,2,12,1,5,0,1
+164,2020,Sharjah Cricket Stadium,Kings XI Punjab,Rajasthan Royals,Rajasthan Royals,field,2,6,28,0,13,0,0
+165,2020,Sharjah Cricket Stadium,Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,bat,6,3,52,0,9,0,1
+166,2020,Sheikh Zayed Stadium,Mumbai Indians,Kings XI Punjab,Kings XI Punjab,field,2,4,14,1,6,0,1
+167,2020,Sheikh Zayed Stadium,Royal Challengers Bangalore,Sunrisers Hyderabad,Sunrisers Hyderabad,field,0,1,0,0,0,0,0
+168,2020,Sheikh Zayed Stadium,Kings XI Punjab,Chennai Super Kings,Chennai Super Kings,field,14,2,89,4,6,0,0
+169,2020,Sheikh Zayed Stadium,Kings XI Punjab,Kolkata Knight Riders,Kolkata Knight Riders,bat,6,2,49,0,8,0,0
+170,2020,Sheikh Zayed Stadium,Rajasthan Royals,Royal Challengers Bangalore,Rajasthan Royals,bat,12,2,78,4,3,0,0
+171,2021,Dubai International Cricket Stadium,Kolkata Knight Riders,Punjab Kings,Punjab Kings,field,16,6,129,4,5,1,0
+172,2021,"MA Chidambaram Stadium, Chepauk, Chennai",Kolkata Knight Riders,Royal Challengers Bangalore,Royal Challengers Bangalore,bat,1,6,23,1,16,1,0
+173,2021,"MA Chidambaram Stadium, Chepauk, Chennai",Mumbai Indians,Royal Challengers Bangalore,Royal Challengers Bangalore,field,5,5,37,1,7,0,0
+174,2021,"MA Chidambaram Stadium, Chepauk, Chennai",Royal Challengers Bangalore,Mumbai Indians,Royal Challengers Bangalore,field,7,4,54,2,8,0,1
+175,2021,"Wankhede Stadium, Mumbai",Kolkata Knight Riders,Rajasthan Royals,Rajasthan Royals,field,14,4,86,4,5,0,0
+176,2021,"Wankhede Stadium, Mumbai",Chennai Super Kings,Kolkata Knight Riders,Kolkata Knight Riders,field,4,5,44,0,7,0,1
+177,2021,"Zayed Cricket Stadium, Abu Dhabi",Royal Challengers Bangalore,Sunrisers Hyderabad,Royal Challengers Bangalore,field,18,4,128,5,10,0,0
+178,2021,"Zayed Cricket Stadium, Abu Dhabi",Sunrisers Hyderabad,Mumbai Indians,Mumbai Indians,bat,15,6,158,5,3,1,0
+179,2021,"Zayed Cricket Stadium, Abu Dhabi",Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,bat,14,5,68,7,2,1,0
+180,2022,"Dr DY Patil Sports Academy, Mumbai",Punjab Kings,Gujarat Titans,Gujarat Titans,bat,13,4,106,2,5,0,1
+181,2022,"Dr DY Patil Sports Academy, Mumbai",Delhi Capitals,Chennai Super Kings,Delhi Capitals,field,16,5,109,8,8,0,0
+182,2022,"Dr DY Patil Sports Academy, Mumbai",Chennai Super Kings,Royal Challengers Bangalore,Royal Challengers Bangalore,field,6,4,36,2,2,1,1
+183,2022,"Dr DY Patil Sports Academy, Mumbai",Kolkata Knight Riders,Royal Challengers Bangalore,Royal Challengers Bangalore,field,5,3,40,2,9,1,0
+184,2022,"Maharashtra Cricket Association Stadium, Pune",Sunrisers Hyderabad,Chennai Super Kings,Sunrisers Hyderabad,field,1,1,10,0,10,0,0
+185,2022,"Narendra Modi Stadium, Ahmedabad",Gujarat Titans,Rajasthan Royals,Rajasthan Royals,bat,15,4,99,3,8,0,1
+186,2023,"Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",Sunrisers Hyderabad,Lucknow Super Giants,Sunrisers Hyderabad,bat,2,5,21,1,6,1,0
+187,2023,"Eden Gardens, Kolkata",Kolkata Knight Riders,Lucknow Super Giants,Kolkata Knight Riders,field,14,4,109,4,1,1,0
+188,2023,"M Chinnaswamy Stadium, Bengaluru",Royal Challengers Bangalore,Lucknow Super Giants,Lucknow Super Giants,field,14,2,117,1,11,0,0
+189,2023,"M Chinnaswamy Stadium, Bengaluru",Royal Challengers Bangalore,Rajasthan Royals,Rajasthan Royals,field,2,4,16,2,5,1,1
+190,2023,"M Chinnaswamy Stadium, Bengaluru",Royal Challengers Bangalore,Gujarat Titans,Gujarat Titans,field,16,6,150,5,8,0,0
+191,2023,"M Chinnaswamy Stadium, Bengaluru",Delhi Capitals,Royal Challengers Bangalore,Delhi Capitals,field,12,3,80,6,7,1,0
+192,2023,"MA Chidambaram Stadium, Chepauk, Chennai",Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,bat,6,4,55,1,3,0,0
+193,2023,"MA Chidambaram Stadium, Chepauk, Chennai",Sunrisers Hyderabad,Chennai Super Kings,Chennai Super Kings,field,18,6,126,6,7,0,0
+194,2023,"Narendra Modi Stadium, Ahmedabad",Kolkata Knight Riders,Gujarat Titans,Gujarat Titans,bat,12,5,126,2,10,0,1
+195,2023,"Narendra Modi Stadium, Ahmedabad",Gujarat Titans,Delhi Capitals,Delhi Capitals,bat,13,4,64,4,3,0,0
+196,2023,"Sawai Mansingh Stadium, Jaipur",Royal Challengers Bangalore,Rajasthan Royals,Royal Challengers Bangalore,bat,5,6,38,0,4,0,1
+197,2023,"Wankhede Stadium, Mumbai",Chennai Super Kings,Mumbai Indians,Chennai Super Kings,field,0,2,0,0,0,0,1
+198,2023,"Wankhede Stadium, Mumbai",Gujarat Titans,Mumbai Indians,Gujarat Titans,field,8,3,67,5,10,0,0
+199,2024,"Eden Gardens, Kolkata",Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,field,10,6,105,4,8,0,1
+200,2024,"Eden Gardens, Kolkata",Lucknow Super Giants,Kolkata Knight Riders,Kolkata Knight Riders,field,9,5,69,2,7,0,0
+201,2024,"Himachal Pradesh Cricket Association Stadium, Dharamsala",Royal Challengers Bengaluru,Punjab Kings,Punjab Kings,field,13,6,151,3,11,0,1
+202,2024,"M Chinnaswamy Stadium, Bengaluru",Royal Challengers Bengaluru,Lucknow Super Giants,Royal Challengers Bengaluru,field,12,5,89,4,8,0,0
+203,2024,"MA Chidambaram Stadium, Chepauk, Chennai",Sunrisers Hyderabad,Rajasthan Royals,Rajasthan Royals,field,7,1,82,3,12,0,1
+204,2024,"MA Chidambaram Stadium, Chepauk, Chennai",Sunrisers Hyderabad,Chennai Super Kings,Sunrisers Hyderabad,field,1,5,21,1,14,1,0
+205,2024,"MA Chidambaram Stadium, Chepauk, Chennai",Sunrisers Hyderabad,Kolkata Knight Riders,Sunrisers Hyderabad,bat,2,6,15,2,5,0,0
+206,2024,"Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur",Punjab Kings,Delhi Capitals,Punjab Kings,field,4,4,42,2,4,1,1
+207,2024,"Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur",Punjab Kings,Sunrisers Hyderabad,Punjab Kings,field,0,4,0,0,0,0,0
+208,2024,"Narendra Modi Stadium, Ahmedabad",Royal Challengers Bengaluru,Gujarat Titans,Royal Challengers Bengaluru,field,2,4,21,0,12,0,1
+209,2024,"Narendra Modi Stadium, Ahmedabad",Rajasthan Royals,Royal Challengers Bengaluru,Rajasthan Royals,field,2,6,22,0,16,0,1
+210,2024,"Narendra Modi Stadium, Ahmedabad",Chennai Super Kings,Gujarat Titans,Chennai Super Kings,field,7,3,62,3,12,0,0
+211,2024,"Sawai Mansingh Stadium, Jaipur",Mumbai Indians,Rajasthan Royals,Mumbai Indians,bat,1,1,6,1,0,1,0
+212,2024,"Wankhede Stadium, Mumbai",Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,field,5,3,52,4,9,0,1
+213,2024,"Wankhede Stadium, Mumbai",Chennai Super Kings,Mumbai Indians,Mumbai Indians,field,13,4,111,2,9,0,1
+214,2025,"Arun Jaitley Stadium, Delhi",Kolkata Knight Riders,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,5,4,55,2,7,1,0
+215,2025,"Arun Jaitley Stadium, Delhi",Delhi Capitals,Mumbai Indians,Delhi Capitals,field,1,2,11,1,6,0,0
+216,2025,"Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",Sunrisers Hyderabad,Royal Challengers Bengaluru,Royal Challengers Bengaluru,field,9,4,110,3,8,1,1
+217,2025,"Eden Gardens, Kolkata",Royal Challengers Bengaluru,Kolkata Knight Riders,Royal Challengers Bengaluru,field,5,3,76,0,6,0,1
+218,2025,"M Chinnaswamy Stadium, Bengaluru",Gujarat Titans,Royal Challengers Bengaluru,Gujarat Titans,field,0,1,0,0,0,0,1
+219,2025,"MA Chidambaram Stadium, Chepauk, Chennai",Royal Challengers Bengaluru,Chennai Super Kings,Chennai Super Kings,field,7,6,74,1,4,0,1
+220,2025,"Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur",Punjab Kings,Rajasthan Royals,Punjab Kings,field,9,5,70,4,13,0,0
+221,2025,"Narendra Modi Stadium, Ahmedabad",Gujarat Titans,Sunrisers Hyderabad,Sunrisers Hyderabad,field,5,6,82,0,11,0,1
+222,2025,"Wankhede Stadium, Mumbai",Delhi Capitals,Mumbai Indians,Delhi Capitals,field,4,1,27,2,7,0,0
+223,2026,"Arun Jaitley Stadium, Delhi",Delhi Capitals,Chennai Super Kings,Delhi Capitals,bat,6,3,39,2,3,0,0
+224,2026,"Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",Lucknow Super Giants,Gujarat Titans,Gujarat Titans,field,12,2,87,4,2,0,0
+225,2026,"Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",Gujarat Titans,Lucknow Super Giants,Gujarat Titans,field,11,4,98,1,9,0,1
+226,2026,"Eden Gardens, Kolkata",Kolkata Knight Riders,Delhi Capitals,Kolkata Knight Riders,field,6,4,58,1,3,0,0
+227,2026,"Eden Gardens, Kolkata",Kolkata Knight Riders,Sunrisers Hyderabad,Kolkata Knight Riders,field,12,6,128,5,7,0,0
+228,2026,"Eden Gardens, Kolkata",Lucknow Super Giants,Kolkata Knight Riders,Lucknow Super Giants,field,2,5,27,0,16,0,1
+229,2026,"Himachal Pradesh Cricket Association Stadium, Dharamsala",Mumbai Indians,Punjab Kings,Mumbai Indians,field,14,4,126,3,7,0,1
+230,2026,"M Chinnaswamy Stadium, Bengaluru",Royal Challengers Bengaluru,Chennai Super Kings,Chennai Super Kings,field,13,3,143,2,21,0,1
+231,2026,"MA Chidambaram Stadium, Chepauk, Chennai",Chennai Super Kings,Punjab Kings,Punjab Kings,field,2,6,24,1,10,0,0
+232,2026,"MA Chidambaram Stadium, Chepauk, Chennai",Chennai Super Kings,Gujarat Titans,Gujarat Titans,field,3,1,21,0,2,0,0
+233,2026,"MA Chidambaram Stadium, Chepauk, Chennai",Kolkata Knight Riders,Chennai Super Kings,Kolkata Knight Riders,field,1,5,13,1,6,1,0
+234,2026,"Narendra Modi Stadium, Ahmedabad",Gujarat Titans,Kolkata Knight Riders,Kolkata Knight Riders,bat,3,3,45,0,11,0,1
+235,2026,"Narendra Modi Stadium, Ahmedabad",Gujarat Titans,Punjab Kings,Gujarat Titans,field,12,4,101,3,7,0,1
+236,2026,"Rajiv Gandhi International Stadium, Uppal, Hyderabad",Lucknow Super Giants,Sunrisers Hyderabad,Lucknow Super Giants,field,8,2,73,1,12,0,1
+237,2026,"Sawai Mansingh Stadium, Jaipur",Delhi Capitals,Rajasthan Royals,Rajasthan Royals,bat,16,3,185,3,7,0,1
+238,2026,"Sawai Mansingh Stadium, Jaipur",Rajasthan Royals,Gujarat Titans,Rajasthan Royals,field,12,5,127,6,10,0,0
+239,2026,"Shaheed Veer Narayan Singh International Stadium, Raipur",Kolkata Knight Riders,Royal Challengers Bengaluru,Royal Challengers Bengaluru,field,10,6,97,2,10,0,0
+240,2026,"Shaheed Veer Narayan Singh International Stadium, Raipur",Kolkata Knight Riders,Royal Challengers Bengaluru,Royal Challengers Bengaluru,field,3,6,43,1,11,0,0
