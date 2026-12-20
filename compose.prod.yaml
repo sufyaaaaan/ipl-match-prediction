@@ -1,0 +1,13 @@
+# Production overlay for the EC2 host (selected by COMPOSE_FILE in the server's .env).
+# Only the nginx front door is published to the internet; the PHP API and the model service are
+# bound to loopback so the security group is not the only thing keeping them private.
+services:
+  ml-service:
+    ports: !override
+      - "127.0.0.1:${ML_PORT:-5100}:5000"
+  php-backend:
+    ports: !override
+      - "127.0.0.1:${PHP_PORT:-8080}:80"
+  frontend:
+    ports: !override
+      - "80:80"
