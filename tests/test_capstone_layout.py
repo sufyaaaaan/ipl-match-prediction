@@ -1,4 +1,5 @@
 """The capstone assignment prescribes a repository layout; this keeps it honest."""
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -40,7 +41,9 @@ class CapstoneLayout(unittest.TestCase):
             self.assertIn(var + "=", env)
 
     def test_no_secrets_committed(self):
-        self.assertFalse(list(ROOT.glob("**/*.pem")))
+        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        bad = [f for f in tracked if f.endswith((".pem", ".key")) or Path(f).name == ".env"]
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":
