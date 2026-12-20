@@ -28,7 +28,9 @@ if ! swapon --show | grep -q .; then
 fi
 
 sudo -u "$APP_USER" git clone --branch "$BRANCH" "$REPO" "$APP_DIR" || sudo -u "$APP_USER" git -C "$APP_DIR" pull --ff-only
-PUBLIC_IP="$(curl -fsS --max-time 5 http://169.254.169.254/latest/meta-data/public-ipv4 || true)"
+# Ubuntu AMIs require IMDSv2 (token-based instance metadata); plain GETs return 401.
+IMDS_TOKEN="$(curl -fsS --max-time 5 -X PUT -H 'X-aws-ec2-metadata-token-ttl-seconds: 120' http://169.254.169.254/latest/api/token || true)"
+PUBLIC_IP="$(curl -fsS --max-time 5 -H "X-aws-ec2-metadata-token: ${IMDS_TOKEN}" http://169.254.169.254/latest/meta-data/public-ipv4 || true)"
 cat > "$APP_DIR/.env" <<ENV
 COMPOSE_FILE=compose.yaml:compose.prod.yaml
 IMAGE_TAG=1.0.0

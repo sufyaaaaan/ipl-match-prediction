@@ -1,0 +1,41 @@
+== Tier health ==
+PASS  PHP API health
+PASS  ML model reachable through PHP schema
+PASS  Frontend serves the UI
+PASS  UI page contains the app root
+PASS  nginx proxies /api to PHP
+== CORS across container boundary ==
+PASS  preflight returns 204
+PASS  allowed origin is echoed
+PASS  authorization header is allowed
+PASS  unknown origin gets no CORS header
+== User registration and login ==
+PASS  register -> 201
+PASS  duplicate register -> 409
+PASS  weak password -> 422
+PASS  wrong password -> 401
+PASS  login returns a 64-char token
+PASS  me returns the account
+PASS  protected route without token -> 401
+== Catalog listing and details ==
+PASS  catalog total is 240
+PASS  catalog page size respected
+PASS  outcome filter works
+PASS  details return model input
+PASS  unknown scenario -> 404
+PASS  catalog is reachable through the UI proxy
+== Research inference flow ==
+PASS  prediction -> probability in [0,1]
+PASS  model name is reported
+PASS  probabilities sum to 1
+PASS  real outcome of the scenario returned
+PASS  prediction was stored
+PASS  invalid input -> 422
+PASS  unauthenticated predict -> 401
+== Result submission verified ==
+PASS  history lists the stored prediction
+PASS  prediction detail readable
+PASS  logout -> 200
+PASS  token rejected after logout
+
+E2E summary: 33/33 checks passed
