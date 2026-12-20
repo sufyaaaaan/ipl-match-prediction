@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # End-to-end quality gate for the running Docker Compose stack.
 # Exercises UI -> nginx -> PHP -> Flask model -> SQLite exactly as a browser would.
-# Usage: tests/e2e/e2e.sh [UI_URL] [API_URL]   (defaults: http://localhost:4200 http://localhost:8080)
+# Usage: [ORIGIN=<browser origin>] tests/e2e/e2e.sh [UI_URL] [API_URL]
+#   defaults: http://localhost:4200 http://localhost:8080, ORIGIN=http://localhost:4200
+#   against EC2:  ORIGIN=http://<ip> tests/e2e/e2e.sh http://<ip> http://<ip>
 set -uo pipefail
 
 UI="${1:-http://localhost:4200}"
 API="${2:-http://localhost:8080}"
+ORIGIN="${ORIGIN:-http://localhost:4200}"
 EMAIL="e2e-$(date +%s)-$RANDOM@example.com"
 PASS="Password-123"
 FAILS=0
@@ -26,10 +29,10 @@ check "UI page contains the app root"        "yes" "$(curl -s "$UI/" | grep -q '
 check "nginx proxies /api to PHP"            "php-backend" "$(json "$UI/api/health" | jq -r .service)"
 
 echo "== CORS across container boundary =="
-PRE=$(curl -s -i -X OPTIONS "$API/api/predict" -H 'Origin: http://localhost:4200' \
+PRE=$(curl -s -i -X OPTIONS "$API/api/predict" -H "Origin: $ORIGIN" \
   -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,content-type')
 check "preflight returns 204"                "204" "$(echo "$PRE" | head -1 | awk '{print $2}')"
-check "allowed origin is echoed"             "yes" "$(echo "$PRE" | grep -qi '^access-control-allow-origin: http://localhost:4200' && echo yes || echo no)"
+check "allowed origin is echoed"             "yes" "$(echo "$PRE" | grep -qi "^access-control-allow-origin: $ORIGIN" && echo yes || echo no)"
 check "authorization header is allowed"      "yes" "$(echo "$PRE" | grep -i '^access-control-allow-headers' | grep -qi authorization && echo yes || echo no)"
 check "unknown origin gets no CORS header"   "no"  "$(curl -s -i "$API/api/health" -H 'Origin: http://evil.example' | grep -qi '^access-control-allow-origin' && echo yes || echo no)"
 

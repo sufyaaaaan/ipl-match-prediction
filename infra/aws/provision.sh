@@ -13,7 +13,9 @@ INSTANCE_TYPE="${INSTANCE_TYPE:-t3.small}"
 SG_NAME="${SG_NAME:-ipl-research-sg}"
 export AWS_DEFAULT_REGION="$REGION"
 
-MY_IP="$(curl -fsS https://checkip.amazonaws.com | tr -d '\n')"
+# SSH is opened to MY_IP only. Pass your own address when running from CloudShell
+# (its egress IP is not yours):  MY_IP=<your public ip> ./infra/aws/provision.sh
+MY_IP="${MY_IP:-$(curl -fsS https://checkip.amazonaws.com | tr -d '\n')}"
 VPC_ID="$(aws ec2 describe-vpcs --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)"
 
 SG_ID="$(aws ec2 describe-security-groups --filters Name=group-name,Values="$SG_NAME" Name=vpc-id,Values="$VPC_ID" \

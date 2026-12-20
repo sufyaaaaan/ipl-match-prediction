@@ -1,0 +1,32 @@
+
+PLAY [Install and verify monitoring packages in all containers] ****************
+
+TASK [Install packages when missing (apt or apk)] ******************************
+ok: [ipl-ml-service]
+ok: [ipl-php-backend]
+ok: [ipl-frontend]
+
+TASK [Verify every package is present and runs] ********************************
+ok: [ipl-frontend]
+ok: [ipl-php-backend]
+ok: [ipl-ml-service]
+
+TASK [Fail loudly if verification printed nothing] *****************************
+ok: [ipl-ml-service] => {
+    "changed": false,
+    "msg": "ipl-ml-service: htop, curl installed and working"
+}
+ok: [ipl-php-backend] => {
+    "changed": false,
+    "msg": "ipl-php-backend: htop, curl installed and working"
+}
+ok: [ipl-frontend] => {
+    "changed": false,
+    "msg": "ipl-frontend: htop, curl installed and working"
+}
+
+PLAY RECAP *********************************************************************
+ipl-frontend               : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ipl-ml-service             : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ipl-php-backend            : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

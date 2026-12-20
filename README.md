@@ -132,10 +132,20 @@ Docker Engine + Compose plugin installed by [`bootstrap.sh`](infra/aws/bootstrap
 `docker compose` using [`compose.prod.yaml`](compose.prod.yaml) so only nginx on port 80 is published (PHP and Flask bind to loopback).
 Security group inbound rules: **22/tcp from the operator's IP only, 80/tcp and 443/tcp from anywhere; nothing else.**
 
-> **Status: not deployed yet.** No EC2 instance has been launched, so there is no live URL, no Security Group screenshot and no EC2
-> terminal output in this repository yet. Everything needed is scripted and documented in [infra/aws/](infra/aws); once the instance
-> exists, its specifications, inbound rules, public URL and screenshots will be added here. The same stack runs locally with
-> `docker compose up -d --build` (evidence above).
+**Live deployment (AWS ap-southeast-2, Sydney):** http://16.178.119.197/ - API health: http://16.178.119.197/api/health
+*(a `t3.small` billed hourly; it may be stopped after grading, and the IP changes if it is stopped and restarted)*
+
+| Item | Value |
+|---|---|
+| Instance | `i-0fac4e3b4c5bc5f86`, `t3.small` (2 vCPU, 2 GiB + 2 GiB swap), Ubuntu 24.04, 20 GiB gp3 |
+| Software | Docker Engine 29.10.2 + Compose v5.8.1, installed by [`bootstrap.sh`](infra/aws/bootstrap.sh) |
+| Security group `sg-044e51eafdbc47fb5` inbound | **22/tcp from the operator's single IP (/32)**, **80/tcp and 443/tcp from anywhere**, nothing else |
+| Exposure | only nginx publishes port 80; PHP (8080) and Flask (5100) bind to loopback - [no response from the internet](docs/evidence/ec2-closed-ports.txt) |
+| Verification | **33/33 E2E checks pass against the public IP** ([log](docs/evidence/e2e-aws-run.txt)); `docker compose ps`: all healthy ([host record](docs/evidence/ec2-host.txt)) |
+
+Full record, including two defects the deployment exposed and fixed: [docs/evidence/aws-ec2-details.md](docs/evidence/aws-ec2-details.md).
+Console screenshots (instance details, Security Group inbound rules, the site in a browser) must be added by the account owner:
+they require the signed-in AWS console.
 
 ### Ansible
 ```bash
@@ -147,6 +157,7 @@ cd ansible && ansible-playbook install_monitoring.yml       # installs + verifie
 `community.docker.docker` connection plugin (set `DOCKER_HOST=ssh://ubuntu@<ec2-ip>` to run it against the EC2 host). The images contain no Python,
 so [`install_monitoring.yml`](ansible/install_monitoring.yml) uses `raw`, detects `apt`/`apk`, and verifies each tool. Captured output:
 [first run - `changed=1` per container](docs/ansible_run1.txt), [second run - `changed=0` (idempotent)](docs/ansible_run2.txt).
+The same playbook against the **EC2 containers** over `DOCKER_HOST=ssh://`: [run 1](docs/ansible_ec2_run1.txt) `changed=1` x3, [run 2](docs/ansible_ec2_run2.txt) `changed=0` x3.
 
 ## 6. Research manuscript and citation
 
