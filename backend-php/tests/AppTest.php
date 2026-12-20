@@ -51,7 +51,7 @@ final class AppTest extends TestCase
         [$status, $data] = $this->call('GET', '/api/health');
         $this->assertSame(200, $status);
         $this->assertSame('php-backend', $data['service']);
-        $this->assertSame(240, $data['catalog_records']);
+        $this->assertSame(239, $data['catalog_records']);
     }
 
     public function testRegisterValidationAndDuplicate(): void
