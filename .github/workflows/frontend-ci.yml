@@ -1,0 +1,50 @@
+name: Frontend CI (Angular)
+
+# Pipeline 2 - runs ONLY for frontend changes, independent of the PHP backend pipeline.
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  angular:
+    name: Lint, unit tests, production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Lint (ESLint + Angular template rules)
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test -- --watch=false
+
+      - name: Production build (type-checks with TypeScript)
+        run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angular-production-bundle
+          path: frontend/dist/
