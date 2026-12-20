@@ -132,7 +132,10 @@ Docker Engine + Compose plugin installed by [`bootstrap.sh`](infra/aws/bootstrap
 `docker compose` using [`compose.prod.yaml`](compose.prod.yaml) so only nginx on port 80 is published (PHP and Flask bind to loopback).
 Security group inbound rules: **22/tcp from the operator's IP only, 80/tcp and 443/tcp from anywhere; nothing else.**
 
-AWS_EVIDENCE_PLACEHOLDER
+> **Status: not deployed yet.** No EC2 instance has been launched, so there is no live URL, no Security Group screenshot and no EC2
+> terminal output in this repository yet. Everything needed is scripted and documented in [infra/aws/](infra/aws); once the instance
+> exists, its specifications, inbound rules, public URL and screenshots will be added here. The same stack runs locally with
+> `docker compose up -d --build` (evidence above).
 
 ### Ansible
 ```bash
