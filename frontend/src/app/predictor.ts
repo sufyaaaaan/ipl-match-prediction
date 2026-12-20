@@ -10,6 +10,8 @@ import { ApiService, PredictionResponse, Scenario } from './api.service';
 })
 export class Predictor {
   readonly fields: Feature[] = FEATURES;
+  /** GitHub Pages serves static files only, so predictions are disabled there. */
+  readonly deployedStatic = window.location.hostname.endsWith('github.io');
   /** A catalog scenario to load into the form (and to compare with the real outcome). */
   readonly scenario = input<Scenario | null>(null);
 
@@ -51,6 +53,10 @@ export class Predictor {
   submit() {
     this.error.set('');
     this.result.set(null);
+    if (this.deployedStatic) {
+      this.error.set('Static GitHub Pages demo: run the Docker Compose stack for live predictions.');
+      return;
+    }
     const payload: Record<string, string | number> = {};
     for (const f of this.fields) {
       const v = this.values[f.name];
