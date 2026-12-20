@@ -1,0 +1,4 @@
+# Ports that must NOT be reachable from the internet (expect no response)
+http://16.178.119.197:8080 -> 000 (000 = no response)
+http://16.178.119.197:5100 -> 000 (000 = no response)
+http://16.178.119.197:80 -> 200
