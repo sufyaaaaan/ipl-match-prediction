@@ -144,8 +144,15 @@ Security group inbound rules: **22/tcp from the operator's IP only, 80/tcp and 4
 | Verification | **33/33 E2E checks pass against the public IP** ([log](docs/evidence/e2e-aws-run.txt)); `docker compose ps`: all healthy ([host record](docs/evidence/ec2-host.txt)) |
 
 Full record, including two defects the deployment exposed and fixed: [docs/evidence/aws-ec2-details.md](docs/evidence/aws-ec2-details.md).
-Console screenshots (instance details, Security Group inbound rules, the site in a browser) must be added by the account owner:
-they require the signed-in AWS console.
+**Screenshots (taken from the live deployment):**
+
+| Instance details (t3.small, running, public IP, IMDSv2 required) | Security Group inbound rules (22 from one /32, 80, 443) |
+|---|---|
+| ![instance](docs/evidence/aws-1-instance-details.jpg) | ![sg](docs/evidence/aws-2-security-group-inbound.jpg) |
+
+| Live site served from the EC2 public IP | Public catalog served by the PHP backend from the EC2 host |
+|---|---|
+| ![home](docs/evidence/aws-3-live-site-home.jpg) | ![catalog](docs/evidence/aws-4-live-site-catalog.jpg) |
 
 ### Ansible
 ```bash

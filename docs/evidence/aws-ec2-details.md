@@ -29,9 +29,10 @@ No other inbound rule exists. Defence in depth: `compose.prod.yaml` binds the PH
   ([e2e-aws-run.txt](e2e-aws-run.txt)).
 * Ansible over `DOCKER_HOST=ssh://ubuntu@16.178.119.197`: first run `changed=1` per container
   ([run 1](../ansible_ec2_run1.txt)), second run `changed=0` ([run 2](../ansible_ec2_run2.txt)).
-* The live page was opened in a browser and showed the sign-in screen with the badge "php-backend online - 240 catalog records".
-  Headless Chrome on the author's Mac blocks this IP address client-side, so no automated screenshot file exists: capture one
-  (and the console's instance and Security Group pages) in your own browser for the submission.
+* Screenshots: [instance details](aws-1-instance-details.jpg), [security group inbound rules](aws-2-security-group-inbound.jpg),
+  [live site](aws-3-live-site-home.jpg) ("php-backend online - 240 catalog records") and [live catalog](aws-4-live-site-catalog.jpg).
+  They were taken from the signed-in AWS console and the built-in browser. A signed-in prediction screenshot is not included
+  (the earlier local run has one: [ui-3](ui-3-prediction.png)).
 
 ## Defects found by deploying
 1. The first E2E run against EC2 scored 31/33: the bootstrap script read the instance's public IP with plain metadata calls, which Ubuntu's
