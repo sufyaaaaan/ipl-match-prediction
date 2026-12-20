@@ -1,0 +1,133 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\hyphenation{Docker Ansible}
+
+% Deployment facts (filled from the real EC2 run; see Section VII-D)
+\newcommand{\awsInstance}{AWS\_INSTANCE}
+\newcommand{\awsRegion}{AWS\_REGION}
+\newcommand{\awsURL}{AWS\_URL}
+
+\begin{document}
+
+\title{Dynamic IPL Match Outcome Prediction from Ball-by-Ball State: A Reproducible Random Forest and XGBoost System with a PHP/Angular/Docker/AWS Delivery Pipeline}
+
+\author{Muhammad~Sufyan~Shafiq~(231982),~BSSE-VII-B\\
+Department of Creative Technologies, BSSE Semester VII (Fall 2026)%
+\thanks{Project repository: \protect\url{https://github.com/sufyaaaaan/ipl-match-prediction}.}}
+
+\markboth{Capstone project, Software Engineering, Fall 2026}{Shafiq: Dynamic IPL Match Outcome Prediction}
+\maketitle
+
+\begin{abstract}
+We predict, after every delivery of an Indian Premier League (IPL) innings, whether the batting side will go on to win the match. A ball-by-ball dataset of 290{,}752 rows and 40 columns (1{,}198 matches) is used to compare a Random Forest and an XGBoost classifier under an 80/20 split that keeps whole matches together. The selected Random Forest reaches 64.3\,\% accuracy and 0.704 ROC-AUC on unseen matches. A plain random row split inflates XGBoost to 90.5\,\% accuracy, a leakage effect we quantify and avoid. The model is deployed as a three-tier system: an Angular user interface, a PHP REST backend for accounts, a scenario catalogue and prediction history, and a Flask microservice that serves the saved model. We describe the containerisation, three GitHub Actions pipelines (two independent plus a combined end-to-end gate that blocks deployment), an AWS EC2 deployment, and idempotent Ansible configuration of every running container, so that every reported number and deployment step can be reproduced from the repository.
+\end{abstract}
+
+\begin{IEEEkeywords}
+cricket analytics, win-probability estimation, random forest, XGBoost, data leakage, Docker, continuous integration, Ansible, reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{L}{ive} win-probability estimates are a staple of sports broadcasting, but published cricket studies often report accuracies between 70\,\% and 94\,\% under validation schemes that are hard to compare \cite{goel2021,srikantaiah2021,sportsbettingreview2024}. This work makes three contributions. First, a careful ball-by-ball evaluation protocol in which complete matches are held out, together with a measurement of how much a naive protocol overstates performance. Second, a complete working system around the saved model rather than a notebook: user accounts, a browsable catalogue of real match states, prediction history and a model service. Third, a fully automated software delivery lifecycle, from version control and independent continuous-integration (CI) pipelines to containers, a cloud host and configuration management, documented so that others can reproduce it.
+
+\section{Related Work}
+Goel \emph{et al.}\ study ball-by-ball outcome prediction for second innings of IPL matches and report accuracy around 76\,\% for classical classifiers \cite{goel2021}. Srikantaiah \emph{et al.}\ compare several learners on pre-match IPL data and find Random Forest best \cite{srikantaiah2021}. Chakwate and Madhan note that few studies work at over or ball level and apply an LSTM \cite{chakwate2020}. A review of machine learning in sports betting lists both Random Forest and XGBoost on IPL data \cite{sportsbettingreview2024}. We base our model choice on these results, using Random Forest \cite{breiman2001} and gradient boosting \cite{chen2016xgboost}. We could consult abstracts rather than full texts for these papers, so we compare our numbers with theirs only qualitatively. The evaluation concern we address, rows of one match appearing in both train and test, is an instance of the leakage problem formalised by Kaufman \emph{et al.}\ \cite{kaufman2012leakage}.
+
+\section{Dataset and Preprocessing}
+The dataset has 290{,}752 rows, one per delivery, from the 2007/08 to 2025 seasons, 40 columns and a balanced binary target \texttt{target\_team\_won} (51.1\,\% positive). Missing values occur only in \texttt{city} (filled with ``Unknown''). Player identities and three redundant score columns are removed, leaving 33 model features (9 categorical, 24 numeric). Most engineered columns (run rate, pressure index, phase flags) are deterministic functions of 14 raw inputs; we recovered the formulas and verified them against dataset rows, so the web form requests only the 14 raw values and rebuilds the remainder server-side. The file is 104\,MB, above GitHub's 100\,MB limit, so the repository ships a seeded 5{,}000-row sample, a 240-scenario catalogue, a data dictionary and validation scripts.
+
+\section{Method}
+\subsection{Models}
+Both models sit in a scikit-learn \cite{pedregosa2011} pipeline: one-hot encoding of categorical columns and pass-through of numeric ones. The Random Forest uses 300 trees, maximum depth 8 and a minimum leaf size of 50. XGBoost uses 300 trees of depth 6, learning rate 0.1 and subsampling 0.8.
+
+\subsection{Evaluation protocol}
+Rows from one match are strongly correlated. We infer a match key from season, venue, the two teams and the toss winner (1{,}198 groups) and use a grouped 80/20 split (seed 42) as the primary evaluation. A plain stratified row split is reported only to expose leakage. We report accuracy, precision, recall, F1, ROC-AUC and the confusion matrix, and select the model by grouped ROC-AUC.
+
+\section{Results}
+Table~\ref{tab:res} gives the results on held-out matches. Random Forest is selected: it has the higher ROC-AUC (0.704 vs.\ 0.642) and accuracy.
+\begin{table}[!t]
+\centering
+\caption{Held-out matches (grouped 80/20 split).}
+\label{tab:res}
+\begin{tabular}{lccccc}
+\toprule
+Model & Acc. & Prec. & Rec. & F1 & AUC\\
+\midrule
+Random Forest & 0.643 & 0.636 & 0.631 & 0.633 & 0.704\\
+XGBoost & 0.598 & 0.590 & 0.586 & 0.588 & 0.642\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Leakage}
+With a random row split XGBoost reaches 0.905 accuracy and 0.971 ROC-AUC, against 0.598 and 0.642 on held-out matches (Table~\ref{tab:leak}). The Random Forest changes far less (0.669 vs.\ 0.643) because its depth and leaf-size limits prevent memorising individual matches. The gap shows that high published accuracies cannot be compared unless the split is stated.
+\begin{table}[!t]
+\centering
+\caption{Accuracy / ROC-AUC under two split protocols.}
+\label{tab:leak}
+\begin{tabular}{lcc}
+\toprule
+Model & Random row split & Grouped by match\\
+\midrule
+Random Forest & 0.669 / 0.737 & 0.643 / 0.704\\
+XGBoost & 0.905 / 0.971 & 0.598 / 0.642\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/roc_tuned-rf.png}
+\caption{ROC curves on held-out matches.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Tuning}
+A more regularised forest (300 trees, depth 8, leaf 50) changed accuracy by $-0.001$ and ROC-AUC by $+0.002$ against the 100-tree baseline. These differences are within noise and we do not claim an improvement; the configuration was kept because it is more regularised and the selection metric did not drop.
+
+\section{System Architecture, DevOps Pipeline and Reproducibility}
+\subsection{Architecture}
+Fig.~\ref{fig:arch} shows the three tiers. The Angular user interface is served by nginx, which proxies \texttt{/api} to a PHP~8.3 REST service built on Apache and Composer. The PHP service owns accounts (password hashes and expiring bearer tokens), the scenario catalogue and prediction history in SQLite, and calls the Flask model service over the private Docker network. Cross-origin access is controlled by a CORS allow-list set from an environment variable. The Flask service loads the saved Random Forest and rebuilds the 33 features from the 14 raw inputs.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[node distance=5mm, box/.style={draw, rounded corners, minimum width=1.9cm, minimum height=0.9cm, align=center, font=\scriptsize}]
+\node[box] (ui) {Angular UI\\nginx};
+\node[box, right=of ui] (php) {PHP API\\Apache};
+\node[box, right=of php] (ml) {Flask\\model .pkl};
+\node[box, below=of php] (db) {SQLite\\volume};
+\draw[-{Latex}] (ui) -- node[above, font=\tiny]{/api} (php);
+\draw[-{Latex}] (php) -- node[above, font=\tiny]{HTTP} (ml);
+\draw[-{Latex}] (php) -- (db);
+\node[draw, dashed, fit=(ui)(php)(ml)(db), inner sep=3mm, label={[font=\tiny]above:Docker bridge network}] {};
+\end{tikzpicture}
+\caption{Deployment architecture (three containers, one bridge network).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Containers and Compose}
+Each tier has its own Dockerfile and \texttt{.dockerignore} \cite{merkel2014docker}; PHP and the frontend use multi-stage builds. Images are tagged with a semantic version and \texttt{latest}, runtime settings come from a documented \texttt{.env}, and \texttt{docker compose up -d -{}-build} starts everything with health-gated start-up order. Measured image sizes are 718\,MB (PHP/Apache), 1.31\,GB (Python with scikit-learn and XGBoost) and 76\,MB (nginx).
+
+\subsection{Pipelines}
+Three GitHub Actions workflows run in one monorepo with path filters. The backend pipeline (\texttt{backend-ci.yml}) runs only for \texttt{backend-php/} changes: Composer install, \texttt{php -l}, PHPStan level~8, 13 PHPUnit tests (145 assertions) and an archived build. The frontend pipeline (\texttt{frontend-ci.yml}) runs only for \texttt{frontend/} changes: \texttt{npm ci}, ESLint, 8 unit tests and the production build. Because the triggers do not overlap, a failure in one is reported without running or altering the other. The third pipeline (\texttt{integration-e2e.yml}) builds and starts all containers with Compose and runs 33 end-to-end assertions covering registration and login, CORS pre-flight, catalogue listing and detail, model inference with stored results, and authorisation failures. The deployment job declares \texttt{needs: e2e}, so any failed assertion blocks deployment. This gate caught a real defect during development: Apache did not forward the \texttt{Authorization} header to PHP, which unit tests with a fake request could not reveal.
+
+\subsection{Ansible}
+Ansible~\cite{ansible} reaches the running containers through the \texttt{community.docker.docker} connection plugin. Because the images have no Python, the playbook uses the \texttt{raw} module, detects \texttt{apt} or \texttt{apk}, installs \texttt{htop} and \texttt{curl}, and verifies both. The first execution reported one change per container and the second reported none, demonstrating idempotence across Debian, Debian-slim and Alpine images with one command.
+
+\subsection{AWS EC2 deployment}
+\label{sec:aws}
+The stack was deployed to an EC2 instance (\awsInstance) in \awsRegion{} with Docker Engine and the Compose plugin. The security group allows inbound SSH (22) from the operator's address and HTTP (80) only; the PHP, Flask and database ports are not exposed. The application is reachable at \awsURL.
+
+\section{Discussion and Limitations}
+The model separates the two teams only modestly: roughly 64\,\% accuracy on unseen matches suggests that the available state carries limited information about the result, particularly early in an innings. The match key is inferred, so two matches sharing season, venue, teams and toss would be merged. The catalogue and the dataset are historical and the system is a research prototype, not betting advice. Authentication uses opaque server-side tokens in SQLite, adequate for a prototype but not a replacement for a hardened identity provider.
+
+\section{Conclusion}
+A grouped evaluation shows the Random Forest generalises to unseen matches at 64.3\,\% accuracy while a naive split would overstate XGBoost by thirty points. The surrounding system, from independent CI pipelines to an end-to-end deployment gate, container images, a cloud host and idempotent configuration management, is open and reproducible. Future work includes calibrated probabilities, sequence models over the whole innings, and a managed database.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
