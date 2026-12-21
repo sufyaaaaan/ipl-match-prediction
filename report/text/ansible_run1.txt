@@ -1,0 +1,14 @@
+PLAY [Install and verify monitoring packages in all containers] ****************
+TASK [Install packages when missing (apt or apk)] ******************************
+changed: [ipl-frontend]
+changed: [ipl-php-backend]
+changed: [ipl-ml-service]
+TASK [Verify every package is present and runs] ********************************
+ok: [ipl-php-backend]
+ok: [ipl-ml-service]
+ok: [ipl-frontend]
+TASK [Fail loudly if verification printed nothing] *****************************
+PLAY RECAP
+ipl-frontend    : ok=3  changed=1  failed=0
+ipl-ml-service  : ok=3  changed=1  failed=0
+ipl-php-backend : ok=3  changed=1  failed=0
