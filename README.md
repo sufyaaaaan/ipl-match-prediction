@@ -16,6 +16,8 @@
 The earlier lab series (Git, Flask+Angular, Docker, Pages) is documented in [docs/LABS.md](docs/LABS.md) and
 [docs/lab-readme.md](docs/lab-readme.md).
 
+**Project report (PDF for submission):** [report/Project_Report.pdf](report/Project_Report.pdf) (LaTeX source in [`report/`](report)) - covers all five modules with screenshots and terminal evidence.
+
 ---
 
 ## 1. Research contribution and dataset

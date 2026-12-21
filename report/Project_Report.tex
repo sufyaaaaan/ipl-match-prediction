@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,float,xcolor,listings,array,longtable,fancyhdr,tikz}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\graphicspath{{../docs/evidence/}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,backgroundcolor=\color{black!3},columns=fullflexible,keepspaces=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{IPL Match Predictor -- DevOps Capstone}\fancyhead[R]{M.\ Sufyan Shafiq, 231982}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\repo}{https://github.com/sufyaaaaan/ipl-match-prediction}
+\newcommand{\shot}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{#1}\caption{#3}\end{figure}}
+
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{2.2cm}
+{\LARGE\bfseries End-to-End Multi-Technology DevOps \& Reproducible Research Capstone\par}\vspace{0.6cm}
+{\Large IPL Live Match Predictor\par}\vspace{0.4cm}
+{\large Ball-by-ball match-outcome prediction served through\\ Angular + PHP + Flask, Docker Compose, GitHub Actions, AWS EC2 and Ansible\par}\vspace{1.6cm}
+\begin{tabular}{ll}
+\textbf{Student} & Muhammad Sufyan Shafiq\\
+\textbf{Registration no.} & 231982\\
+\textbf{Section} & BSSE-VII-B, Semester VII (Fall 2026)\\
+\textbf{GitHub repository} & \url{\repo}\\
+\textbf{Live deployment (AWS EC2)} & \url{http://16.178.119.197/}\\
+\textbf{Release} & v2.1.1 on \texttt{main}\\
+\end{tabular}
+\vfill
+{\small The live server is a billed \texttt{t3.small} and may be stopped after grading.}
+\end{titlepage}
+
+\tableofcontents\newpage
+
+\section{Summary and deliverable checklist}
+The semester research project (IPL win-probability prediction) was moved from local scripts to a containerised, cloud-hosted, automatically tested system. Every module of the capstone is implemented and backed by evidence in the repository.
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.7cm}p{8.2cm}p{2.7cm}@{}}\toprule
+\textbf{Module (20\% each)} & \textbf{What was delivered} & \textbf{Section}\\\midrule
+1. Git, dataset, CI & Monorepo with \texttt{main}/\texttt{develop}/\texttt{feature/*}, dataset folder, two independent pipelines & \ref{sec:m1}\\
+2. Docker \& Compose & Three Dockerfiles with \texttt{.dockerignore}, semantic image tags, \texttt{compose.yaml}, healthchecks & \ref{sec:m2}\\
+3. Integration gate & \texttt{integration-e2e.yml}: full stack up, 33 assertions, deploy job blocked on failure & \ref{sec:m3}\\
+4. AWS EC2 & Ubuntu \texttt{t3.small}, key pair, strict security group, live public URL & \ref{sec:m4}\\
+5. Ansible \& paper & Idempotent playbook over all containers; IEEE LaTeX manuscript with PDF & \ref{sec:m5}\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Research contribution and dataset}
+\textbf{Title.} Dynamic IPL Match Outcome Prediction from Ball-by-Ball State using Random Forest and XGBoost.\\
+\textbf{Problem.} After any delivery of an IPL innings, estimate the probability that the batting side goes on to win.\\
+\textbf{Baseline literature.} Goel et al.\ (J.\ Sports Analytics 7(3), 2021), Srikantaiah et al.\ (arXiv:2110.01395), Chakwate \& Madhan (arXiv:2011.02122). These were consulted through abstracts, so comparisons with them are qualitative only.\\
+\textbf{Contribution.} (i) A match-grouped evaluation that avoids ball-by-ball leakage: XGBoost scores 0.905 accuracy on a random row split but only 0.598 on held-out matches. (ii) A Random Forest served through a production-style PHP + Angular + Docker pipeline with CI/CD, cloud deployment and Ansible configuration.
+
+\textbf{Dataset.} 290,752 rows $\times$ 40 columns, 1,198 matches, seasons 2007/08--2025, target \texttt{target\_team\_won} (51.1\% / 48.9\%). The 104 MB file exceeds GitHub's 100 MB limit, so \texttt{dataset/} holds a seeded 5,000-row sample with the same schema, the 240-scenario catalogue used by the application, a data dictionary and validation scripts.
+
+\begin{table}[H]\centering\caption{Held-out matches (80/20 grouped split, seed 42).}
+\begin{tabular}{lrrrrr}\toprule
+Model & Accuracy & Precision & Recall & F1 & ROC-AUC\\\midrule
+\textbf{Random Forest (selected)} & 0.6426 & 0.6356 & 0.6310 & 0.6333 & \textbf{0.7037}\\
+XGBoost & 0.5984 & 0.5900 & 0.5858 & 0.5879 & 0.6424\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Why grouped splitting matters.} Rows from one match are nearly identical copies of each other and share one label. A random row split places some of them in training and some in testing, so the model is partly tested on matches it has seen (data leakage). Grouping by match and splitting the matches gives the honest result. The accuracy is modest because cricket is noisy and early-innings state carries little information. The probabilities are not calibrated. The system is a research prototype, not betting advice.
+
+\section{Multi-technology architecture}
+\begin{center}
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=0.9cm,>=Stealth,
+ box/.style={draw,rounded corners,align=center,minimum height=1.1cm,minimum width=2.4cm,fill=blue!6,font=\small}]
+\node[box] (b) {Browser};
+\node[box,right=of b] (n) {\textbf{frontend}\\nginx + Angular};
+\node[box,right=of n] (p) {\textbf{php-backend}\\Apache + PHP 8.3};
+\node[box,right=of p] (m) {\textbf{ml-service}\\Flask + gunicorn\\+ model};
+\node[box,below=0.9cm of p,fill=yellow!15] (d) {SQLite volume\\\texttt{php-data}};
+\draw[->] (b)--node[above,font=\scriptsize]{HTTP :80}(n);
+\draw[->] (n)--node[above,font=\scriptsize]{/api/*}(p);
+\draw[->] (p)--node[above,font=\scriptsize]{HTTP}(m);
+\draw[->] (p)--(d);
+\end{tikzpicture}}\end{center}
+All three services share the private Docker bridge network \texttt{ipl-net}. Only nginx is public on EC2.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Angular $\to$ PHP.} The UI calls relative \texttt{/api/...}; nginx proxies to \texttt{php-backend} (variable \texttt{API\_UPSTREAM}). The API also answers on port 8080 with CORS restricted to \texttt{CORS\_ORIGINS}.
+\item \textbf{PHP $\to$ Flask.} PHP owns accounts (hashed passwords, expiring bearer tokens), the catalogue and prediction history. It calls the model service over the private network and stores each result. Model validation errors become HTTP 422, an outage becomes 502.
+\item \textbf{Flask.} Loads \texttt{ipl\_best\_model.pkl} and rebuilds 33 model features from the raw match-state inputs, then returns \texttt{win\_probability}.
+\end{itemize}
+PHP endpoints: \texttt{GET /api/health, hello, schema, matches, matches/\{id\}}; \texttt{POST /api/auth/register, login, logout}; \texttt{GET /api/auth/me}; \texttt{POST /api/predict} (auth); \texttt{GET /api/predictions} (auth).
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Tier & Technology & Folder\\\midrule
+User interface & Angular 22, nginx & \texttt{frontend/}\\
+Application backend & PHP 8.3, Composer, PHPUnit, PHPStan, SQLite & \texttt{backend-php/}\\
+Model service & Python, Flask, scikit-learn Random Forest & \texttt{ml-service/}, \texttt{backend/}\\
+Dataset & CSV sample, dictionary, scripts & \texttt{dataset/}\\
+Configuration management & Ansible & \texttt{ansible/}\\
+Manuscript & LaTeX (IEEEtran) & \texttt{paper/}\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Local and Docker Compose guide}
+Requirements: Docker Desktop (Compose v2) running. From the repository root:
+\begin{lstlisting}[language=bash]
+git clone https://github.com/sufyaaaaan/ipl-match-prediction.git
+cd ipl-match-prediction
+cp .env.example .env          # documented variables, no secrets
+docker compose up --build -d  # build and start all three services
+docker compose ps             # all three should be healthy
+\end{lstlisting}
+Open \texttt{http://localhost:4200}. Other ports: PHP API 8080, model service 5100 (5000 is used by macOS AirPlay). Stop with \texttt{docker compose down}. Variables (image tag, ports, CORS origins, database path, model URL, nginx upstream) are documented in \texttt{.env.example}.
+
+\shot{ui-1-signin.png}{0.62}{Sign-in screen with backend status badge.}
+\shot{ui-2-catalog.png}{0.62}{Public scenario catalogue (240 real match states).}
+\shot{ui-3-prediction.png}{0.62}{Signed-in prediction: win probability for the batting side.}
+\shot{ui-4-history.png}{0.62}{Saved prediction history for the signed-in user.}
+
+\section{Module 1: Git, dataset and two independent CI pipelines}\label{sec:m1}
+\textbf{Branching.} \texttt{main} holds releases (tags v2.0.0 to v2.1.1), \texttt{develop} integrates, and every change is made on a \texttt{feature/*} branch and merged by pull request.
+
+\begin{center}\scriptsize\begin{tabular}{@{}p{3.3cm}p{3.5cm}p{8.4cm}@{}}\toprule
+Pipeline & Trigger & Steps\\\midrule
+\texttt{backend-ci.yml} & only \texttt{backend-php/**} & PHP 8.3, \texttt{composer install}, \texttt{php -l}, PHPStan level 8, PHPUnit (13 tests)\\
+\texttt{frontend-ci.yml} & only \texttt{frontend/**} & Node, \texttt{npm ci}, ESLint, unit tests (8), production build\\
+\texttt{integration-e2e.yml} & push/PR to main, develop & Compose up, 33 assertions, gated deploy\\\bottomrule
+\end{tabular}\end{center}
+Supporting workflows: \texttt{ml-ci.yml}, \texttt{python-test.yml}, \texttt{lab11-docker.yml}, \texttt{pages.yml} (static GitHub Pages demo).
+
+\shot{actions-backend-ci.png}{0.85}{Backend CI: green run.}
+\shot{actions-frontend-ci.png}{0.85}{Frontend CI: green run.}
+
+\textbf{Failure isolation.} The two pipelines have disjoint path filters and share no jobs. On the unmerged branch \texttt{feature/php-failure-isolation} one PHPUnit assertion was changed deliberately. Only Backend CI ran and failed at the PHPUnit step; Frontend CI was not triggered.
+\shot{actions-failure-isolation.png}{0.85}{Isolation proof: Backend CI failed, Frontend CI did not run.}
+
+\textbf{Local test evidence.}
+\lstinputlisting{text/phpunit.txt}
+
+\section{Module 2: Docker and Docker Compose}\label{sec:m2}
+Three images are built: \texttt{ipl/frontend}, \texttt{ipl/php-backend}, \texttt{ipl/ml-service}. Each carries the semantic tag \texttt{1.0.0} and \texttt{latest} (the same image under two tags).
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{php-backend:} multi-stage build; Composer installs dependencies in one stage and \texttt{php:8.3-apache} runs the app. A \texttt{.htaccess} rule forwards the \texttt{Authorization} header to PHP.
+\item \textbf{frontend:} Node build stage, then nginx serving the build with a templated config (\texttt{API\_UPSTREAM}).
+\item \textbf{ml-service:} Python with gunicorn serving the Flask app and the saved model.
+\end{itemize}
+\texttt{compose.yaml} defines project \texttt{ipl-research}, the network \texttt{ipl-net}, the volume \texttt{php-data}, healthchecks on all services and dependency ordering. \texttt{compose.prod.yaml} overrides the published ports so that only nginx exposes port 80 on the server.
+\lstinputlisting{text/docker-compose-ps.txt}
+
+\section{Module 3: Integration and combined E2E quality gate}\label{sec:m3}
+\texttt{integration-e2e.yml} builds all images, runs \texttt{docker compose up -d --build --wait}, and executes \texttt{tests/e2e/e2e.sh}: 33 assertions using curl and jq covering health, schema, catalogue list and detail, registration, login, token authentication, prediction, history, CORS pre-flight, input rejection and logout. The \texttt{deploy} job declares \texttt{needs: e2e} and runs only on \texttt{main} when the repository variable \texttt{DEPLOY\_ENABLED} is \texttt{true}, so any failed assertion blocks deployment. In the current runs it shows as skipped because the switch is off and the SSH secrets are not stored in GitHub; deployment was done with the provisioning script instead.
+\shot{actions-integration-e2e.png}{0.85}{Integration E2E: all assertions passed.}
+The end-to-end suite also found a real defect: Apache removed the \texttt{Authorization} header before PHP saw it, so every authenticated request failed. It was fixed with a rewrite rule in \texttt{public/.htaccess}.
+
+\section{Module 4: AWS EC2 live deployment}\label{sec:m4}
+Created from AWS CloudShell with \texttt{infra/aws/provision.sh} in region ap-southeast-2 (Sydney).
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+Instance & \texttt{i-0fac4e3b4c5bc5f86}\\
+Type / OS & \texttt{t3.small} (2 vCPU, 2 GiB RAM + 2 GiB swap), Ubuntu 24.04 LTS, 20 GiB gp3\\
+Public IPv4 & 16.178.119.197 (no Elastic IP)\\
+Access & SSH key pair \texttt{my-first-ec2-key}; private key kept out of the repository\\
+Software & Docker Engine 29.10.2, Compose plugin v5.8.1 (installed by \texttt{bootstrap.sh} user data)\\
+Security group & \texttt{ipl-research-sg} (\texttt{sg-044e51eafdbc47fb5})\\
+Inbound rules & 22/tcp from one /32 address; 80/tcp and 443/tcp from anywhere; nothing else\\
+Live URL & \url{http://16.178.119.197/}\\\bottomrule
+\end{tabular}\end{center}
+\shot{aws-1-instance-details.jpg}{0.85}{EC2 instance details (running, \texttt{t3.small}, public IP, IMDSv2 required).}
+\shot{aws-2-security-group-inbound.jpg}{0.85}{Security group inbound rules.}
+\shot{aws-3-live-site-home.jpg}{0.45}{Live site served from the EC2 public IP.}
+\shot{aws-4-live-site-catalog.jpg}{0.45}{Public catalogue loaded from the EC2 server.}
+\textbf{Defence in depth.} \texttt{compose.prod.yaml} binds the PHP (8080) and model (5100) ports to loopback, so they are unreachable from the internet even if the firewall were misconfigured:
+\lstinputlisting{text/ec2-closed-ports.txt}
+\textbf{Server state and verification.}
+\lstinputlisting{text/ec2-host.txt}
+The full end-to-end suite run against the public address passes 33/33:
+\lstinputlisting{text/e2e-aws-run.txt}
+\textbf{Defects found by deploying.} (1) The bootstrap script read the instance's public IP with plain metadata requests, which Ubuntu's IMDSv2-only image rejects, so CORS lacked the public origin and the first run scored 31/33; it now uses a token request and the rerun scored 33/33. (2) The provisioning script would have opened SSH to the CloudShell address instead of the operator's; it now accepts \texttt{MY\_IP}.
+
+\section{Module 5: Ansible and the journal manuscript}\label{sec:m5}
+\subsection{Ansible}
+\texttt{ansible/inventory.ini} lists the three running containers and uses the \texttt{community.docker.docker} connection plugin, so no SSH daemon is needed inside them. The images differ (Debian PHP, Debian-slim Python, Alpine nginx) and contain no Python, so the playbook \texttt{install\_monitoring.yml} uses the \texttt{raw} module, detects \texttt{apt} or \texttt{apk}, installs \texttt{htop} and \texttt{curl}, verifies both run, and asserts the output.
+
+\textbf{Idempotency.} First run: \texttt{changed=1} per container. Second run: \texttt{changed=0}. Shown for the local containers and for the containers on EC2 (via \texttt{DOCKER\_HOST=ssh://ubuntu@16.178.119.197}).
+\textbf{Local, run 1} (condensed to task and recap lines; full logs in \texttt{docs/}):
+\lstinputlisting{text/ansible_run1.txt}
+\textbf{Local, run 2:}
+\lstinputlisting{text/ansible_run2.txt}
+\textbf{EC2 containers, run 1:}
+\lstinputlisting{text/ansible_ec2_run1.txt}
+\textbf{EC2 containers, run 2:}
+\lstinputlisting{text/ansible_ec2_run2.txt}
+
+\subsection{Journal manuscript}
+The IEEE-format manuscript (IEEEtran, journal mode) is in \texttt{paper/}: LaTeX source, bibliography, figures and the compiled \texttt{Journal\_Manuscript.pdf}. It contains the dedicated section ``System Architecture, DevOps Pipeline and Reproducibility'', covering the PHP and frontend architecture, Docker Compose, the decoupled and combined pipelines, the AWS EC2 deployment and Ansible. Link: \url{\repo/blob/main/paper/Journal_Manuscript.pdf}.
+
+\section{Limitations and honest notes}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Accuracy is about 64\% on unseen matches and probabilities are not calibrated; this is a research prototype, not betting advice.
+\item The match identifier is inferred from season, venue, teams and toss, so two matches sharing all of these would be merged.
+\item Related-work references were built from abstracts; their comparison is qualitative.
+\item The EC2 site uses plain HTTP (no certificate) and a changing public IP (no Elastic IP). The automated deploy job is implemented but switched off.
+\item The full 104 MB dataset is not in Git; a seeded sample and the scripts are provided.
+\end{itemize}
+
+\section{Reproducibility}
+Everything is in \url{\repo}: application code, dataset sample and scripts, pipelines, Compose files, AWS scripts (\texttt{infra/aws/}), Ansible files, the manuscript and all evidence under \texttt{docs/evidence/}. The commands in Section 4 reproduce the full stack locally; \texttt{infra/aws/provision.sh} reproduces the cloud deployment.
+\end{document}
